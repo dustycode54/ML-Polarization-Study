@@ -30,7 +30,11 @@ Get a free Census API key at <https://api.census.gov/data/key_signup.html> and s
 _Commands will be added as each pipeline stage is built:_
 
 ```bash
-# 1. Download raw data         (Phase 1)
+# 1. Download raw data (Phase 1). Cached in data/raw/; add --force to re-download.
+python -m src.data.download_elections   # MIT election returns (needs DATAVERSE_* in .env)
+python -m src.data.download_acs         # Census ACS 5-year (needs CENSUS_API_KEY)
+python -m src.data.download_bls         # BLS county unemployment
+python -m src.data.download_geo         # land area + USDA rural-urban codes
 # 2. Build processed dataset   (Phase 2)
 # 3. Train models              (Phase 5)
 pytest                          # run tests

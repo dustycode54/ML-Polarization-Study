@@ -75,9 +75,9 @@ Target elections: **2008, 2012, 2016, 2020, 2024**, which gives 67 counties × 5
     - Foreign-born `B05002_*`; veterans `B21001_*`
     - Industry `C24030_*` → % manufacturing, % agriculture/mining
   - Dollar amounts are nominal. Either adjust for inflation (CPI) or use them only within a single year, and document the choice.
-- [ ] **1.3 Unemployment** — `src/data/download_bls.py`: BLS LAUS annual average county unemployment rate for each election year.
-- [ ] **1.4 Land area & rural–urban codes** — Census Gazetteer county land area (for density); USDA ERS Rural–Urban Continuum Codes (2013 edition for 2008–2016, 2023 edition for 2020–2024).
-- [ ] **1.5** Save every raw pull to `data/raw/` with the source and download date in its filename or a `SOURCES.md`.
+- [x] **1.3 Unemployment** — `src/data/download_bls.py`: BLS LAUS annual average county unemployment rate for each election year.
+- [x] **1.4 Land area & rural–urban codes** — Census Gazetteer county land area (for density); USDA ERS Rural–Urban Continuum Codes (2013 edition for 2008–2016, 2023 edition for 2020–2024).
+- [x] **1.5** Save every raw pull to `data/raw/` with the source and download date in its filename or a `SOURCES.md`.
 
 **Done when:** every source is downloaded by a script (not by hand) and can be re-run.
 
