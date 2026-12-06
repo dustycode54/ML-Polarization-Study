@@ -85,26 +85,26 @@ Target elections: **2008, 2012, 2016, 2020, 2024**, which gives 67 counties × 5
 
 ## Phase 2 — Cleaning, Merging & Feature Engineering  *(A, with B reviewing the feature list)*
 
-- [ ] **2.1** `src/data/build_dataset.py`: merge all sources on `fips` (5-digit string, zero-padded) and `year`.
-- [ ] **2.2** Data validation tests in `tests/test_dataset.py`:
+- [x] **2.1** `src/data/build_dataset.py`: merge all sources on `fips` (5-digit string, zero-padded) and `year`.
+- [x] **2.2** Data validation tests in `tests/test_dataset.py`:
   - exactly 67 counties per year, 5 years, 335 rows
   - no duplicate (`fips`, `year`)
   - no missing values in feature or target columns (or they are imputed and documented)
   - percentages fall within [0, 100]; margins fall within [−100, 100]
-- [ ] **2.3** Feature engineering — `src/features/build_features.py`
+- [x] **2.3** Feature engineering — `src/features/build_features.py`
   - Convert counts to **percentages** so counties of different sizes are comparable.
   - `log_pop`, `log_density` (population / land area), `log_income`.
   - `pop_change_pct` against the previous election year's population.
   - Rural–urban code as an ordinal (1–9) and/or a `metro` flag.
-- [ ] **2.4** **Exclude** past vote margins from the main feature set (leakage rule, overview §3). A may add `prev_margin` as a separate column for the temporal extension only, clearly named.
-- [ ] **2.5** Write `data/processed/data_dictionary.md`.
-- [ ] **2.6** EDA notebook `notebooks/01_eda.ipynb`:
+- [x] **2.4** **Exclude** past vote margins from the main feature set (leakage rule, overview §3). A may add `prev_margin` as a separate column for the temporal extension only, clearly named.
+- [x] **2.5** Write `data/processed/data_dictionary.md`.
+- [x] **2.6** EDA notebook `notebooks/01_eda.ipynb`:
   - class balance per year (D vs R counts)
   - histograms of features (decide which to log-transform)
   - **correlation heatmap**, flagging feature pairs with |r| > 0.85 as redundant
   - boxplots of each feature split by winner
   - a **representative sample table** (5–10 counties: Philadelphia, Allegheny, a suburban county, a college county, rural counties) for report §3
-- [ ] **2.7** Freeze the feature list together with B. Record each feature's justification (needed for report §4).
+- [ ] **2.7** Freeze the feature list together with B. Record each feature's justification (needed for report §4). *Proposed in [feature_freeze.md](feature_freeze.md); awaiting B sign-off.*
 
 **Done when:** `pa_county_year.csv` and the data dictionary are committed, the tests pass, and B has signed off on the feature list.
 
