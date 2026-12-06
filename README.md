@@ -35,7 +35,8 @@ python -m src.data.download_elections   # MIT election returns (needs DATAVERSE_
 python -m src.data.download_acs         # Census ACS 5-year (needs CENSUS_API_KEY)
 python -m src.data.download_bls         # BLS county unemployment
 python -m src.data.download_geo         # land area + USDA rural-urban codes
-# 2. Build processed dataset   (Phase 2)
+# 2. Merge sources + engineer features (Phase 2) -> data/processed/pa_county_year.csv + data_dictionary.md
+python -m src.data.build_dataset
 # 3. Train models              (Phase 5)
 pytest                          # run tests
 streamlit run app/streamlit_app.py   # run the app locally (Phase 10)
