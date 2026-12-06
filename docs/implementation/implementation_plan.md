@@ -44,10 +44,10 @@ Use `random_state=42` everywhere so results can be reproduced.
 - [x] **0.1** Create the folder structure from overview §6: `data/raw`, `data/processed`, `notebooks`, `src/{data,features,models,analysis}`, `app`, `models`, `outputs`, `tests`.
 - [x] **0.2** Add `.gitignore`: `.DS_Store`, `__pycache__/`, `.venv/`, `.ipynb_checkpoints/`, `.env` (Census API key), and `data/raw/` if files are large (commit the download script instead).
 - [x] **0.3** Create a virtual environment and `requirements.txt` with pinned versions: `pandas`, `numpy`, `scikit-learn`, `xgboost`, `shap`, `matplotlib`, `seaborn`, `plotly`, `streamlit`, `requests`, `joblib`, `pytest`, `jupyter`.
-- [ ] **0.4** Each member requests a free **Census API key** (api.census.gov/data/key_signup.html) and stores it in `.env` as `CENSUS_API_KEY`.
-- [ ] **0.5** Agree on a Git workflow: a feature branch per task, a PR to `main`, and one other member reviews before merging.
+- [x] **0.4** Each member requests a free **Census API key** (api.census.gov/data/key_signup.html) and stores it in `.env` as `CENSUS_API_KEY`.
+- [x] **0.5** Agree on a Git workflow: a feature branch per task, a PR to `main`, and one other member reviews before merging.
 - [x] **0.6** Update `README.md` with the project title, one-paragraph summary, setup instructions, and placeholders for the app link and video link.
-- [ ] **0.7** Confirm the repo is **public** (5% of the grade).
+- [x] **0.7** Confirm the repo is **public** (5% of the grade).
 - [x] **0.8** Create `docs/implementation/ai_usage.md` and start logging right away (C maintains it; everyone adds entries).
 
 **Done when:** a fresh clone followed by `pip install -r requirements.txt` works for all three members.
