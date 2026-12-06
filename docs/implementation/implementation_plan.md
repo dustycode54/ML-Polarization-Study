@@ -1,0 +1,243 @@
+# Implementation Plan
+
+This is the step-by-step build plan for the project described in [../overview.md](../overview.md). Phases are listed in dependency order. Steps inside a phase that have different owners can run in parallel.
+
+---
+
+## Team Roles
+
+Teams of three must document each member's responsibilities (see [../requirements.md](../requirements.md)). Work is divided **by pipeline stage**. Everyone writes the report sections for their own stage.
+
+| Role | Member | Owns | Expanded-scope extension | Report sections (lead) |
+|---|---|---|---|---|
+| **A — Data & Features** | _name_ | Data collection, cleaning, merging, feature engineering, data tests | **Change over time 2008–2024**, **Clustering method comparison** (DBSCAN, hierarchical) | 3. Data Collection, 4. Processing & Feature Engineering |
+| **B — Modeling & Analysis** | _name_ | PCA, K-means, classifiers, evaluation, SHAP, outlier analysis | **Extra models** (SVM, MLP) | 5. Model Development, 6. Polarization Analysis |
+| **C — App, Hosting & Report** | _name_ | Streamlit app, deployment, repo hygiene, demo video, report assembly, AI-usage log | — | 1. Description, 7. Showcase, 8. Conclusions, 9. AI Usage |
+
+Why it is split this way: A's data work is front-loaded, so A takes the two extensions that reuse the dataset once it is finished. B's core modeling is the largest single block, so B takes only the model extension. C starts the app skeleton early with placeholder data and replaces it with real model outputs when they are ready.
+
+**Expanded scope (team-of-3 requirement):** the three extensions above go beyond the two-person baseline. Each one gets its own subsection in the report.
+
+---
+
+## Hand-off Contracts
+
+Agreeing on these file formats early lets all three members work in parallel. **Do not change a contract without telling the other two.**
+
+| File | Producer | Consumers | Contents |
+|---|---|---|---|
+| `data/processed/pa_county_year.csv` | A | B, C | One row per county per election year. Columns: `fips`, `county`, `year`, feature columns, `dem_votes`, `rep_votes`, `total_votes`, `margin` (R% − D%, two-party), `winner` (`R`/`D`), `abs_margin` |
+| `data/processed/data_dictionary.md` | A | All | Each column: name, description, source, ACS table/variable code, units, transform applied |
+| `models/classifier.joblib` | B | C | Fitted sklearn `Pipeline` (preprocessing + best classifier). `predict_proba` on a DataFrame with the feature columns |
+| `models/cluster_pipeline.joblib` | B | C | Fitted `Pipeline` (scaler → PCA → KMeans) |
+| `outputs/county_results.csv` | B | C | `fips`, `county`, `year`, `actual_winner`, `pred_winner`, `p_rep`, `cluster`, `cluster_name`, `pc1`, `pc2`, `is_outlier`, `outlier_reason` |
+| `outputs/shap_values.csv` | B | C | `fips`, `year`, one SHAP column per feature |
+| `outputs/metrics.json` | B | C | CV metrics per model (accuracy, precision, recall, F1, ROC-AUC, PR-AUC) |
+| `outputs/temporal/*.csv` | A | B, C | Margin shifts, flips and cluster migration per county |
+
+Use `random_state=42` everywhere so results can be reproduced.
+
+---
+
+## Phase 0 — Project Setup  *(all, led by C)*
+
+- [ ] **0.1** Create the folder structure from overview §6: `data/raw`, `data/processed`, `notebooks`, `src/{data,features,models,analysis}`, `app`, `models`, `outputs`, `tests`.
+- [ ] **0.2** Add `.gitignore`: `.DS_Store`, `__pycache__/`, `.venv/`, `.ipynb_checkpoints/`, `.env` (Census API key), and `data/raw/` if files are large (commit the download script instead).
+- [ ] **0.3** Create a virtual environment and `requirements.txt` with pinned versions: `pandas`, `numpy`, `scikit-learn`, `xgboost`, `shap`, `matplotlib`, `seaborn`, `plotly`, `streamlit`, `requests`, `joblib`, `pytest`, `jupyter`.
+- [ ] **0.4** Each member requests a free **Census API key** (api.census.gov/data/key_signup.html) and stores it in `.env` as `CENSUS_API_KEY`.
+- [ ] **0.5** Agree on a Git workflow: a feature branch per task, a PR to `main`, and one other member reviews before merging.
+- [ ] **0.6** Update `README.md` with the project title, one-paragraph summary, setup instructions, and placeholders for the app link and video link.
+- [ ] **0.7** Confirm the repo is **public** (5% of the grade).
+- [ ] **0.8** Create `docs/implementation/ai_usage.md` and start logging right away (C maintains it; everyone adds entries).
+
+**Done when:** a fresh clone followed by `pip install -r requirements.txt` works for all three members.
+
+---
+
+## Phase 1 — Data Collection  *(A)*
+
+Target elections: **2008, 2012, 2016, 2020, 2024**, which gives 67 counties × 5 = **335 rows**.
+
+- [ ] **1.1 Election results** — `src/data/download_elections.py`
+  - Download MIT Election Data + Science Lab *County Presidential Election Returns 2000–2024* (Harvard Dataverse).
+  - Filter to `state_po == "PA"` and the target years. Keep the `TOTAL` mode rows, or sum the modes if a year is broken out by vote mode.
+  - Compute the two-party `margin = (R − D) / (R + D) × 100`, `winner`, and `abs_margin`.
+  - Check against official PA Department of State totals for 2–3 counties.
+- [ ] **1.2 ACS demographics/economics** — `src/data/download_acs.py`
+  - Use the Census API, ACS 5-year, county level, `for=county:*&in=state:42`.
+  - **Year alignment:** match each election to the ACS 5-year release ending in that year (2012→2012, 2016→2016, 2020→2020, 2024→2024). County-level ACS 5-year data starts with the **2009** release, so use 2009 for the 2008 election and note this in the report.
+  - Candidate variables (A confirms the exact codes in the data dictionary):
+    - Population `B01003_001E`; median age `B01002_001E`
+    - Educational attainment `B15003_*` → % bachelor's or higher (age 25+)
+    - Race/ethnicity `B03002_*` → % white non-Hispanic, % Black, % Hispanic
+    - Median household income `B19013_001E`; poverty `B17001_*` → % below poverty
+    - Housing tenure `B25003_*` → % owner-occupied; median home value `B25077_001E`
+    - Foreign-born `B05002_*`; veterans `B21001_*`
+    - Industry `C24030_*` → % manufacturing, % agriculture/mining
+  - Dollar amounts are nominal. Either adjust for inflation (CPI) or use them only within a single year, and document the choice.
+- [ ] **1.3 Unemployment** — `src/data/download_bls.py`: BLS LAUS annual average county unemployment rate for each election year.
+- [ ] **1.4 Land area & rural–urban codes** — Census Gazetteer county land area (for density); USDA ERS Rural–Urban Continuum Codes (2013 edition for 2008–2016, 2023 edition for 2020–2024).
+- [ ] **1.5** Save every raw pull to `data/raw/` with the source and download date in its filename or a `SOURCES.md`.
+
+**Done when:** every source is downloaded by a script (not by hand) and can be re-run.
+
+---
+
+## Phase 2 — Cleaning, Merging & Feature Engineering  *(A, with B reviewing the feature list)*
+
+- [ ] **2.1** `src/data/build_dataset.py`: merge all sources on `fips` (5-digit string, zero-padded) and `year`.
+- [ ] **2.2** Data validation tests in `tests/test_dataset.py`:
+  - exactly 67 counties per year, 5 years, 335 rows
+  - no duplicate (`fips`, `year`)
+  - no missing values in feature or target columns (or they are imputed and documented)
+  - percentages fall within [0, 100]; margins fall within [−100, 100]
+- [ ] **2.3** Feature engineering — `src/features/build_features.py`
+  - Convert counts to **percentages** so counties of different sizes are comparable.
+  - `log_pop`, `log_density` (population / land area), `log_income`.
+  - `pop_change_pct` against the previous election year's population.
+  - Rural–urban code as an ordinal (1–9) and/or a `metro` flag.
+- [ ] **2.4** **Exclude** past vote margins from the main feature set (leakage rule, overview §3). A may add `prev_margin` as a separate column for the temporal extension only, clearly named.
+- [ ] **2.5** Write `data/processed/data_dictionary.md`.
+- [ ] **2.6** EDA notebook `notebooks/01_eda.ipynb`:
+  - class balance per year (D vs R counts)
+  - histograms of features (decide which to log-transform)
+  - **correlation heatmap**, flagging feature pairs with |r| > 0.85 as redundant
+  - boxplots of each feature split by winner
+  - a **representative sample table** (5–10 counties: Philadelphia, Allegheny, a suburban county, a college county, rural counties) for report §3
+- [ ] **2.7** Freeze the feature list together with B. Record each feature's justification (needed for report §4).
+
+**Done when:** `pa_county_year.csv` and the data dictionary are committed, the tests pass, and B has signed off on the feature list.
+
+---
+
+## Phase 3 — Preprocessing Pipeline & Feature Selection  *(B)*
+
+- [ ] **3.1** `src/features/preprocess.py`: build a `ColumnTransformer` (numeric → `SimpleImputer(median)` + `StandardScaler`; ordinal → passthrough or scaled) and wrap it in a `Pipeline` so it can be reused by every model.
+- [ ] **3.2** **CV strategy:** `StratifiedGroupKFold(n_splits=5)` with `groups=fips`, so no county appears in both train and test. Write one helper `get_cv()` and use it everywhere.
+- [ ] **3.3** Feature selection comparison (L7), in `notebooks/02_feature_selection.ipynb`:
+  - unsupervised: drop the redundant features found in 2.6
+  - filter: `SelectKBest(f_classif)` and `mutual_info_classif`, reporting the ranked scores
+  - wrapper: `RFE(LogisticRegression)`
+  - intrinsic: random-forest importances
+  - put the rankings side by side in one table and pick the final set (or keep all features if the models are regularized)
+
+---
+
+## Phase 4 — Unsupervised: PCA & K-means  *(B)*
+
+- [ ] **4.1** `src/analysis/pca.py`: standardize → `PCA()` on all features.
+  - **Scree plot** and **cumulative explained variance**. Choose `n_components` at about 80–90%.
+  - **Loadings table / biplot**: interpret and name PC1 and PC2.
+  - Scatter of PC1 vs PC2 colored by actual winner (report figure).
+- [ ] **4.2** Decide which year(s) to cluster. Recommended: cluster the **2024 rows** for the main "county types", then apply the same fitted pipeline to the other years (used in Phase 7).
+- [ ] **4.3** `src/analysis/cluster.py`: `Pipeline([scaler, PCA(n), KMeans(init="k-means++", n_init=50, random_state=42)])`.
+  - Run k = 2…10 and plot the **elbow (inertia)** and **average silhouette** curves. Choose k and justify it.
+  - Write a **profile for each cluster** (feature means), give each cluster a name (e.g. "Urban core", "Collar suburb", "College town", "Rural", "Post-industrial"), and record its win rate and mean margin.
+  - Map the clusters on a PA county map.
+- [ ] **4.4** Save `models/cluster_pipeline.joblib`, and write `cluster`, `cluster_name`, `pc1`, `pc2` into `outputs/county_results.csv`.
+
+---
+
+## Phase 5 — Supervised Classification  *(B)*
+
+Target: `winner` (binary). Main training set: all 5 years stacked, grouped CV by county.
+
+- [ ] **5.1** `src/models/train.py` trains each model inside the shared preprocessing pipeline with `GridSearchCV(cv=get_cv(), scoring="average_precision")`, because PR-AUC is the better score when classes are this imbalanced:
+  - **Logistic Regression** (L1 and L2; `C` grid; `class_weight="balanced"`)
+  - **Decision Tree** (`max_depth` 2–5, `min_samples_leaf`; balanced)
+  - **Random Forest** (`n_estimators`, `max_depth`, `max_features`; balanced)
+  - **Gradient Boosting** and **XGBoost** (`learning_rate`, `n_estimators`, `max_depth`; `scale_pos_weight` for XGB)
+  - *(optional)* soft `VotingClassifier` of LR + RF + GBM
+- [ ] **5.2** Baselines for comparison: majority class (always "R") and an LR on PCA components only.
+- [ ] **5.3** `src/models/evaluate.py`: for each model, report the CV mean ± std of accuracy, precision, recall, F1, ROC-AUC and PR-AUC; plot the confusion matrix, ROC curve and PR curve. Save the numbers to `outputs/metrics.json` and the figures to `outputs/figures/`.
+- [ ] **5.4** **Temporal holdout check:** train on 2008–2020 and test on 2024, reporting the same metrics. This shows whether the model generalizes to a new election.
+- [ ] **5.5** Interpretability:
+  - LR standardized coefficients (sign and size of each effect)
+  - plot of the shallow decision tree (`plot_tree`) for human-readable rules
+  - **SHAP** summary plot for the best tree model, plus per-county SHAP values → `outputs/shap_values.csv`
+- [ ] **5.6** Choose the final model (balancing PR-AUC and interpretability), refit it on all data, and save `models/classifier.joblib`.
+
+---
+
+## Phase 6 — Extra Models: SVM & MLP  *(B — extension)*
+
+- [ ] **6.1** `SVC(probability=True, class_weight="balanced")`: compare linear and RBF kernels and grid-search `C` and `gamma` (L8). Note that large `C` gives a narrower margin and a higher risk of overfitting.
+- [ ] **6.2** `MLPClassifier`: small architectures only (e.g. `(16,)`, `(32, 16)`), `alpha` grid (L2 regularization), `early_stopping=True`, inputs scaled (L13). Discuss the overfitting risk with only about 335 rows.
+- [ ] **6.3** Add both models to the comparison table and curves in `metrics.json`, using the same CV and the same metrics.
+- [ ] **6.4** Report discussion: did the extra model capacity help on a dataset this small? Compare with the bias/variance discussion in L10.
+
+---
+
+## Phase 7 — Change Over Time 2008–2024  *(A — extension)*
+
+- [ ] **7.1** `src/analysis/temporal.py`: per county, compute the margin in each year, the **shift** between consecutive elections, the total shift 2008→2024, and whether the county **flipped** (and in which year).
+- [ ] **7.2** Statewide polarization trend: the std. dev. of county margins, the count of landslide counties (|margin| > 20), and the mean |margin| per year. Line chart for the report.
+- [ ] **7.3** **Cluster migration:** apply `cluster_pipeline.joblib` to each year's features to see which counties changed "type" over time, shown as a Sankey diagram or transition table.
+- [ ] **7.4** **What predicts the shift?** Regress or correlate the 2008→2024 margin shift on the 2008-baseline features (e.g. education, manufacturing share). This is not leakage, because the target is the *change*, not the level. Keep the method simple (correlation and a ridge/LR model) and report it descriptively.
+- [ ] **7.5** Save the outputs to `outputs/temporal/` (contract above) for the app.
+
+---
+
+## Phase 8 — Clustering Method Comparison  *(A — extension)*
+
+- [ ] **8.1** **Hierarchical (agglomerative)** on the same scaled PCA features: Ward linkage, plus a **dendrogram** of all 67 counties labeled by name (good report figure). Cut it at the same k as K-means.
+- [ ] **8.2** **DBSCAN**: tune `eps` with a k-distance plot and try `min_samples` 3–5. Counties labeled **noise** are a second, independent outlier signal for Phase 9.
+- [ ] **8.3** Compare the methods: silhouette score for each, an **adjusted Rand index** between the label sets, and a crosstab of K-means vs hierarchical. Discuss deterministic vs non-deterministic methods, cluster shapes, and outlier handling (L9).
+
+---
+
+## Phase 9 — Outlier Analysis  *(B, with input from A's Phase 8)*
+
+- [ ] **9.1** **Model-based:** flag county-years where the model was confident (`p_rep` > 0.8 or < 0.2) but wrong, plus the top residuals by |actual − predicted probability|.
+- [ ] **9.2** **Cluster-based:** flag counties whose vote differs from the majority of their K-means cluster, counties in the top ~5% of distance to their centroid, and DBSCAN noise points.
+- [ ] **9.3** Merge the flags into `is_outlier` and `outlier_reason` in `county_results.csv`.
+- [ ] **9.4** For each persistent outlier, look at its SHAP explanation and write a 2–3 sentence qualitative explanation (e.g. university, union history, commuter suburb). This becomes a table in report §6.
+
+---
+
+## Phase 10 — Streamlit Web App  *(C)*
+
+C can start **10.1–10.2 during Phases 1–2** using a mock `county_results.csv`.
+
+- [ ] **10.1** `app/streamlit_app.py`, with multipage layout in `app/pages/`. Load the models with `@st.cache_resource` and the CSVs with `@st.cache_data`.
+- [ ] **10.2** **County map** (home page): Plotly choropleth using the Plotly county GeoJSON filtered to PA FIPS `42xxx`. A selector colors the map by actual winner / predicted winner / margin / cluster / outlier flag, with a year selector.
+- [ ] **10.3** **County profile:** a county dropdown → key features compared with the state median, actual vs predicted result, `p_rep`, cluster name, outlier flag and reason, and a SHAP bar chart for that county.
+- [ ] **10.4** **What-if predictor** (this is the **inference requirement**): start from a selected county's features, adjust sliders for the top 5–6 features, and show `classifier.predict_proba` updating live.
+- [ ] **10.5** **Cluster explorer:** PC1/PC2 scatter colored by cluster (hover shows the county name), the cluster profile table, and the K-means vs hierarchical vs DBSCAN comparison.
+- [ ] **10.6** **Over time:** a line chart of a selected county's margin over the years, the statewide polarization trend, and a list of flipped counties.
+- [ ] **10.7** **Model comparison:** the metrics table from `metrics.json` and the ROC/PR curve images.
+- [ ] **10.8** An "About / Method" page with a short explanation, the data sources, and a correlation-vs-causation disclaimer.
+- [ ] **10.9** **Deploy to Streamlit Community Cloud** from the public GitHub repo (`main` branch, `app/streamlit_app.py`). Make sure the model files and outputs are committed and small enough. Test the public URL in a private browser window and add it to the README.
+
+**Done when:** a classmate can open the public URL and use every page without errors.
+
+---
+
+## Phase 11 — Report, Video & Submission  *(all, assembled by C)*
+
+- [ ] **11.1** Each member drafts their report sections (see the Roles table). Figures come from `outputs/figures/`.
+- [ ] **11.2** Section 6 (Polarization Analysis) must cover every required bullet: the polarization definition, contributing factors, top features, intuitive vs surprising findings, **dataset bias**, **ML limitations**, **correlation vs causation** (and the ecological fallacy), and **ethics**.
+- [ ] **11.3** Include a **Team Roles & Expanded Scope** section that restates the roles table and summarizes the three extensions (required for teams of 3).
+- [ ] **11.4** Section 9 AI Usage: compile it from `ai_usage.md` (tools, tasks, extent of involvement).
+- [ ] **11.5** **Demo video (1–2 min):** map → county profile → what-if slider changing the prediction → clusters → over time. Script it, record the screen, and link it in the README and the report.
+- [ ] **11.6** Code-quality pass (20% of the grade): docstrings and comments explaining the design, no dead notebook cells, every script runnable from the README instructions.
+- [ ] **11.7** Final checklist:
+  - [ ] the repo is public and opens from a logged-out browser
+  - [ ] the README has the app URL, video link and report link
+  - [ ] the report is in `docs/final_deliverables/`
+  - [ ] the app URL works
+  - [ ] **each** member submits the repo link on Canvas individually
+
+---
+
+## Dependency Summary
+
+```
+Phase 0 ─► Phase 1 ─► Phase 2 ─┬─► Phase 3 ─► Phase 4 ─┬─► Phase 5 ─► Phase 6
+                               │                       ├─► Phase 7 (needs 4.4)
+                               │                       └─► Phase 8 ─┐
+                               │                     Phase 5 + 8 ───┴─► Phase 9
+   Phase 10.1–10.2 (mock data) ┘  ......................................─► Phase 10.3+ ─► Phase 11
+```
+
+**Critical path:** data (A) → feature freeze → modeling (B) → `county_results.csv` → app (C) → video. If Phase 1 slips, everything else slips with it, so A should flag data problems early.
