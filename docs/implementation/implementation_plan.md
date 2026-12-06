@@ -58,7 +58,7 @@ Use `random_state=42` everywhere so results can be reproduced.
 
 Target elections: **2008, 2012, 2016, 2020, 2024**, which gives 67 counties × 5 = **335 rows**.
 
-- [ ] **1.1 Election results** — `src/data/download_elections.py`
+- [x] **1.1 Election results** — `src/data/download_elections.py`
   - Download MIT Election Data + Science Lab *County Presidential Election Returns 2000–2024* (Harvard Dataverse).
   - Filter to `state_po == "PA"` and the target years. Keep the `TOTAL` mode rows, or sum the modes if a year is broken out by vote mode.
   - Compute the two-party `margin = (R − D) / (R + D) × 100`, `winner`, and `abs_margin`.
