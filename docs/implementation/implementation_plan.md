@@ -58,12 +58,12 @@ Use `random_state=42` everywhere so results can be reproduced.
 
 Target elections: **2008, 2012, 2016, 2020, 2024**, which gives 67 counties × 5 = **335 rows**.
 
-- [ ] **1.1 Election results** — `src/data/download_elections.py`
+- [x] **1.1 Election results** — `src/data/download_elections.py`
   - Download MIT Election Data + Science Lab *County Presidential Election Returns 2000–2024* (Harvard Dataverse).
   - Filter to `state_po == "PA"` and the target years. Keep the `TOTAL` mode rows, or sum the modes if a year is broken out by vote mode.
   - Compute the two-party `margin = (R − D) / (R + D) × 100`, `winner`, and `abs_margin`.
   - Check against official PA Department of State totals for 2–3 counties.
-- [ ] **1.2 ACS demographics/economics** — `src/data/download_acs.py`
+- [x] **1.2 ACS demographics/economics** — `src/data/download_acs.py`
   - Use the Census API, ACS 5-year, county level, `for=county:*&in=state:42`.
   - **Year alignment:** match each election to the ACS 5-year release ending in that year (2012→2012, 2016→2016, 2020→2020, 2024→2024). County-level ACS 5-year data starts with the **2009** release, so use 2009 for the 2008 election and note this in the report.
   - Candidate variables (A confirms the exact codes in the data dictionary):
@@ -75,9 +75,9 @@ Target elections: **2008, 2012, 2016, 2020, 2024**, which gives 67 counties × 5
     - Foreign-born `B05002_*`; veterans `B21001_*`
     - Industry `C24030_*` → % manufacturing, % agriculture/mining
   - Dollar amounts are nominal. Either adjust for inflation (CPI) or use them only within a single year, and document the choice.
-- [ ] **1.3 Unemployment** — `src/data/download_bls.py`: BLS LAUS annual average county unemployment rate for each election year.
-- [ ] **1.4 Land area & rural–urban codes** — Census Gazetteer county land area (for density); USDA ERS Rural–Urban Continuum Codes (2013 edition for 2008–2016, 2023 edition for 2020–2024).
-- [ ] **1.5** Save every raw pull to `data/raw/` with the source and download date in its filename or a `SOURCES.md`.
+- [x] **1.3 Unemployment** — `src/data/download_bls.py`: BLS LAUS annual average county unemployment rate for each election year.
+- [x] **1.4 Land area & rural–urban codes** — Census Gazetteer county land area (for density); USDA ERS Rural–Urban Continuum Codes (2013 edition for 2008–2016, 2023 edition for 2020–2024).
+- [x] **1.5** Save every raw pull to `data/raw/` with the source and download date in its filename or a `SOURCES.md`.
 
 **Done when:** every source is downloaded by a script (not by hand) and can be re-run.
 
