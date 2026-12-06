@@ -2,7 +2,7 @@
 
 The frozen model inputs for Phases 3–9. The code source of truth is `FEATURES` in [`src/features/build_features.py`](../../src/features/build_features.py), and column definitions are in [`data/processed/data_dictionary.md`](../../data/processed/data_dictionary.md). Evidence comes from [`notebooks/01_eda.ipynb`](../../notebooks/01_eda.ipynb).
 
-**Status:** proposed by A on 2026-12-06. **B sign-off:** ☐ _(name, date)_
+**Status:** frozen. Proposed by A on 2026-12-06. **B sign-off:** ☑ 2026-12-06
 
 Do not change this list without telling the other two members (hand-off contract).
 

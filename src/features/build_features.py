@@ -38,7 +38,8 @@ PERCENT_FEATURES = [
     ("pct_ag_mining", "emp_ag_mining", "employed_16plus"),
 ]
 
-# Model input features (frozen in step 2.7; see data/processed/data_dictionary.md).
+# Model input features (frozen in step 2.7, B signed off 2026-12-06;
+# see docs/implementation/feature_freeze.md and data/processed/data_dictionary.md).
 FEATURES = [
     # education / race / ethnicity
     "pct_bachelors", "pct_white_nh", "pct_black", "pct_hispanic", "pct_foreign_born",

@@ -104,7 +104,7 @@ Target elections: **2008, 2012, 2016, 2020, 2024**, which gives 67 counties × 5
   - **correlation heatmap**, flagging feature pairs with |r| > 0.85 as redundant
   - boxplots of each feature split by winner
   - a **representative sample table** (5–10 counties: Philadelphia, Allegheny, a suburban county, a college county, rural counties) for report §3
-- [ ] **2.7** Freeze the feature list together with B. Record each feature's justification (needed for report §4). *Proposed in [feature_freeze.md](feature_freeze.md); awaiting B sign-off.*
+- [x] **2.7** Freeze the feature list together with B. Record each feature's justification (needed for report §4). *Frozen in [feature_freeze.md](feature_freeze.md); B signed off 2026-12-06.*
 
 **Done when:** `pa_county_year.csv` and the data dictionary are committed, the tests pass, and B has signed off on the feature list.
 
