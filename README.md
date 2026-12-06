@@ -1,2 +1,67 @@
-# ML-Polarization-Study
-A machine learning project to study polarization in datasets. 
+# Pennsylvania County Political Polarization
+
+**CMPSC 445 Final Project**
+
+**Live app:** _coming soon_ · **Demo video:** _coming soon_ · **Report:** _coming soon_ (`docs/final_deliverables/`)
+
+## Summary
+
+Which demographic and economic factors predict how a Pennsylvania county votes, and which counties are outliers? Pennsylvania is a close swing state overall, but most of its 67 counties are not close. This project combines county-level presidential results (2008–2024) with Census ACS, BLS and USDA data. It uses supervised classifiers to predict each county's winner from structural features alone (no past vote history). It uses PCA and K-means to group counties into data-driven "types", and flags counties that vote differently from what their profile predicts. A Streamlit web app lets users explore the map, county profiles and clusters, and adjust inputs to see how the predicted outcome changes.
+
+See [docs/overview.md](docs/overview.md) for the full project design and [docs/implementation/implementation_plan.md](docs/implementation/implementation_plan.md) for the build plan.
+
+## Setup
+
+Requires **Python 3.13**.
+
+```bash
+git clone <repo-url>
+cd ML-Polarization-Study
+python3.13 -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+cp .env.example .env               # then add your Census API key
+```
+
+Get a free Census API key at <https://api.census.gov/data/key_signup.html> and set `CENSUS_API_KEY` in `.env`. Never commit `.env`.
+
+## Usage
+
+_Commands will be added as each pipeline stage is built:_
+
+```bash
+# 1. Download raw data         (Phase 1)
+# 2. Build processed dataset   (Phase 2)
+# 3. Train models              (Phase 5)
+pytest                          # run tests
+streamlit run app/streamlit_app.py   # run the app locally (Phase 10)
+```
+
+## Repository Layout
+
+```
+data/raw/          downloaded source files (git-ignored; regenerate with src/data/ scripts)
+data/processed/    merged county-year dataset + data dictionary
+notebooks/         EDA, feature selection, experiments
+src/data/          download, clean, merge scripts
+src/features/      feature engineering, preprocessing pipeline
+src/models/        training, tuning, evaluation
+src/analysis/      PCA, clustering, temporal, outliers, SHAP
+app/               Streamlit app
+models/            saved .joblib pipelines
+outputs/           results CSVs, metrics, figures
+tests/             pytest data/pipeline tests
+docs/              overview, requirements, implementation plan, AI-usage log, final deliverables
+```
+
+## Team
+
+| Role | Member |
+|---|---|
+| A: Data & Features | _name_ |
+| B: Modeling & Analysis | _name_ |
+| C: App, Hosting & Report | _name_ |
+
+## License
+
+MIT. See [LICENSE](LICENSE).

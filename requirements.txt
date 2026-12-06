@@ -1,0 +1,22 @@
+# Tested with Python 3.13. Pinned for reproducibility.
+# Data
+numpy==2.5.5
+pandas==3.1.2
+requests==2.34.2
+python-dotenv==1.2.4
+
+# Modeling
+scikit-learn==1.9.1
+xgboost==3.4.1
+shap==0.54.1
+joblib==1.6.0
+
+# Visualization / app
+matplotlib==3.11.2
+seaborn==0.13.2
+plotly==7.2.0
+streamlit==1.68.0
+
+# Dev
+pytest==9.2.0
+jupyter==1.1.1
