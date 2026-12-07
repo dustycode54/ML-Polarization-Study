@@ -1,4 +1,4 @@
-"""Phase 5: classifier training, evaluation, interpretation and hand-off files.
+"""Phases 5-6: classifier training, evaluation, interpretation and hand-off files.
 
 The artifact tests read what ``python -m src.models.train`` wrote and skip if
 it has not been run; the rest are fast unit tests.
@@ -16,7 +16,7 @@ from sklearn.linear_model import LogisticRegression
 from src.analysis.results import RESULTS_FILE
 from src.data.build_dataset import OUT_FILE
 from src.features.preprocess import MODEL_FEATURES, load_modeling_data, make_pipeline
-from src.models import evaluate, interpret, train
+from src.models import capacity, evaluate, interpret, train
 
 
 @pytest.fixture(scope="module")
@@ -55,6 +55,31 @@ def test_candidates_use_model_features_and_balance(data):
     assert spw[0] == 1.0 and spw[1] == pytest.approx((y == 0).sum() / (y == 1).sum(), abs=1e-3)
 
 
+def test_extra_candidates_share_the_pipeline():
+    cands = train.extra_candidates()
+    assert tuple(c.name for c in cands) == train.EXTRA_MODELS
+    for c in cands:
+        cols = [col for _, _, cs in c.pipeline["prep"].transformers for col in cs]
+        assert sorted(cols) == sorted(MODEL_FEATURES), c.name
+        # Every grid key must be a real parameter of the pipeline.
+        assert set(c.grid) <= set(c.pipeline.get_params()), c.name
+    svm_linear, svm_rbf, mlp = (c.pipeline["model"] for c in cands)
+    for m, kernel in ((svm_linear, "linear"), (svm_rbf, "rbf")):
+        assert m.estimator.kernel == kernel and m.estimator.class_weight == "balanced"
+        assert m.method == "sigmoid" and m.ensemble is False  # Platt scaling, one SVC
+    assert mlp.early_stopping
+    # Step 6.2: small architectures only.
+    sizes = cands[2].grid["model__hidden_layer_sizes"]
+    assert all(len(h) <= 2 and max(h) <= 32 for h in sizes)
+
+
+def test_extra_models_have_probabilities(data):
+    X, y, *_ = data
+    for c in train.extra_candidates():
+        p = c.pipeline.fit(X, y).predict_proba(X)
+        assert p.shape == (len(X), 2) and np.allclose(p.sum(1), 1), c.name
+
+
 def test_choose_final_one_standard_error_rule():
     def s(mean, std=0.1):
         return {"nested_cv": {"pr_auc_d": {"mean": mean, "std": std}}}
@@ -65,6 +90,11 @@ def test_choose_final_one_standard_error_rule():
     assert train.choose_final({"logreg": s(0.70), "xgboost": s(0.84)}) == "xgboost"
     # Baselines are never chosen, even if they score best.
     assert train.choose_final({"logreg": s(0.70), "pca_logreg": s(0.99)}) == "logreg"
+    # Phase 6 models are compared but only chosen when explicitly allowed.
+    assert train.choose_final({"logreg": s(0.70), "svm_linear": s(0.90)}) == "logreg"
+    assert train.choose_final({"logreg": s(0.70), "svm_linear": s(0.90)}, include_extra=True) == "svm_linear"
+    # ... and they also widen nothing: the 1-SE band comes from eligible models only.
+    assert train.choose_final({"logreg": s(0.80), "voting": s(0.84), "svm_linear": s(0.99)}) == "logreg"
 
 
 def test_temporal_holdout_scores_only_2024(data):
@@ -132,6 +162,24 @@ def test_metrics_json(metrics):
     for name in train.MODEL_LABELS:
         assert models[name]["nested_cv"]["pr_auc_d"]["mean"] > floor + 0.3, name
     assert metrics["shap"]["model"] == metrics["final_model"]
+    assert metrics["final_model"] not in train.EXTRA_MODELS
+    assert metrics["final_model_if_extra_eligible"] in train.MODEL_LABELS
+
+
+def test_capacity_block(metrics):
+    cap = metrics["capacity"]
+    gaps = cap["overfit_gaps"]
+    assert set(gaps) == set(train.MODEL_LABELS)
+    for name, g in gaps.items():
+        assert g["gap"] == pytest.approx(g["train"] - g["cv"], abs=1e-3), name
+    curves = cap["validation_curves"]
+    assert {(c["model"], c["param"]) for c in curves} == {
+        (m, p.removeprefix("model__").removeprefix("estimator__")) for m, p, *_ in capacity.CURVES}
+    for c in curves:
+        n = len(c["values"])
+        assert n == len(c["train_mean"]) == len(c["cv_mean"]) == len(c["cv_std"]), c["label"]
+        assert c["tuned_value"] in c["values"], c["label"]
+    assert capacity.FIGURE.exists()
 
 
 def test_county_results_predictions(data, classifier):

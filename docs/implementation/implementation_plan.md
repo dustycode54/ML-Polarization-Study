@@ -32,7 +32,7 @@ Agreeing on these file formats early lets all three members work in parallel. **
 | `models/cluster_pipeline.joblib` | B | C | Fitted `Pipeline` (year aligner → scaler → PCA → KMeans). `predict(df)` → cluster id; `[:-1].transform(df)` → PC scores. Input: dataset rows with `year`, or feature-only rows (treated as 2024) |
 | `outputs/county_results.csv` | B | C | `fips`, `county`, `year`, `actual_winner`, `pred_winner`, `p_rep`, `cluster`, `cluster_name`, `pc1`, `pc2`, `is_outlier`, `outlier_reason` |
 | `outputs/shap_values.csv` | B | C | `fips`, `year`, one SHAP column per feature (`MODEL_FEATURES`). Explains `classifier.joblib` in its raw units (log-odds of R for LR); `metrics.json["shap"]` has the units and `base_value` |
-| `outputs/metrics.json` | B | C | Per model (`models.<name>`): `best_params`, `grid_cv` / `nested_cv` mean ± std of every `SCORING` metric, `seed_robustness`, `temporal_holdout`, pooled out-of-fold `oof` scores, `confusion_matrix_oof`, `curves_oof` (ROC and PR-for-D points). Top level: `final_model`, `headline_metric`, `shap` |
+| `outputs/metrics.json` | B | C | Per model (`models.<name>`): `best_params`, `grid_cv` / `nested_cv` mean ± std of every `SCORING` metric, `seed_robustness`, `temporal_holdout`, pooled out-of-fold `oof` scores, `confusion_matrix_oof`, `curves_oof` (ROC and PR-for-D points). Top level: `final_model`, `final_model_rule`, `final_model_if_extra_eligible`, `headline_metric`, `shap`, `capacity` (Phase 6 train-vs-CV gaps and validation curves). Phase 6 adds `svm_linear`, `svm_rbf`, `mlp` to `models` |
 | `outputs/temporal/*.csv` | A | B, C | Margin shifts, flips and cluster migration per county |
 
 Use `random_state=42` everywhere so results can be reproduced.
@@ -177,10 +177,18 @@ Target: `winner` (binary). Main training set: all 5 years stacked, grouped CV by
 
 ## Phase 6 — Extra Models: SVM & MLP  *(B — extension)*
 
-- [ ] **6.1** `SVC(probability=True, class_weight="balanced")`: compare linear and RBF kernels and grid-search `C` and `gamma` (L8). Note that large `C` gives a narrower margin and a higher risk of overfitting.
-- [ ] **6.2** `MLPClassifier`: small architectures only (e.g. `(16,)`, `(32, 16)`), `alpha` grid (L2 regularization), `early_stopping=True`, inputs scaled (L13). Discuss the overfitting risk with only about 335 rows.
-- [ ] **6.3** Add both models to the comparison table and curves in `metrics.json`, using the same CV and the same metrics.
-- [ ] **6.4** Report discussion: did the extra model capacity help on a dataset this small? Compare with the bias/variance discussion in L10.
+- [x] **6.1** `SVC(probability=True, class_weight="balanced")`: compare linear and RBF kernels and grid-search `C` and `gamma` (L8). Note that large `C` gives a narrower margin and a higher risk of overfitting.
+  - sklearn 1.9 deprecates `SVC(probability=True)`, so `train.extra_candidates` uses its replacement, `CalibratedClassifierCV(SVC(class_weight="balanced"), method="sigmoid", ensemble=False)`, which is the same Platt scaling. Linear and RBF are separate models (`svm_linear`, `svm_rbf`).
+  - Tuned: linear `C = 0.01` (a very soft margin); RBF `C = 1`, `gamma = 0.01` (the widest kernel in the grid, so the boundary is almost linear).
+- [x] **6.2** `MLPClassifier`: small architectures only (e.g. `(16,)`, `(32, 16)`), `alpha` grid (L2 regularization), `early_stopping=True`, inputs scaled (L13). Discuss the overfitting risk with only about 335 rows.
+  - Grid: `(16,)`, `(32,)`, `(32, 16)` × `alpha` 0.001–1. Even `(16,)` has 273 weights, more than the ~270 rows in a training fold. Early stopping needed a 20% validation split and a patience of 50 epochs: with the defaults every fold stopped after about 12 epochs, at PR-AUC(D) 0.28.
+  - `alpha = 10` was dropped from the grid. It collapses the network to a near-constant `p_rep` that ranks counties worse than chance, yet it won 2 of 5 inner searches by noise (nested PR-AUC(D) 0.60 ± 0.40). The capacity curve still shows it.
+- [x] **6.3** Add both models to the comparison table and curves in `metrics.json`, using the same CV and the same metrics.
+  - They go through the same grid search, nested CV, 10-seed check, 2024 holdout and out-of-fold curves as Phase 5. Nested PR-AUC(D): linear SVM 0.862, RBF SVM 0.860, MLP 0.822 (LR 0.818). Over 10 fold seeds: LR 0.908, ensemble 0.902, XGBoost 0.889, RBF SVM 0.877, linear SVM 0.871, MLP 0.815. The SVMs' seed-42 lead does not hold.
+  - **Final model unchanged (LR).** `choose_final` only considers Phase 5 models. If the SVMs were eligible, the linear SVM's seed-42 score would raise the 1-SE cut-off just above LR and the rule would pick the ensemble, a reaction to fold noise. Recorded as `final_model_if_extra_eligible` in `metrics.json`. *Needs B's review.*
+- [x] **6.4** Report discussion: did the extra model capacity help on a dataset this small? Compare with the bias/variance discussion in L10.
+  - `src/models/capacity.py` → `clf_capacity_curves.png` and `metrics.json["capacity"]`: train-vs-CV gaps for every model, and validation curves for SVM `C`/`gamma` and MLP `alpha`/size. Write-up: [notebooks/05_extra_models.ipynb](../../notebooks/05_extra_models.ipynb).
+  - **No.** Every step towards more flexibility raised the training score and lowered (or did not change) the score on new counties. RBF `gamma = 3` fits the training folds perfectly and scores 0.61; SVM `C = 100` drops to 0.75. The best SVMs are the ones that act like linear models. Tree ensembles have the largest train–CV gaps (0.15–0.19); LR, the SVMs and the MLP 0.03–0.07. The effective sample is 67 counties (18 ever D), not 335 rows.
 
 ---
 
