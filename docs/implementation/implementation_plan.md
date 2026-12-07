@@ -194,11 +194,11 @@ Target: `winner` (binary). Main training set: all 5 years stacked, grouped CV by
 
 ## Phase 7 — Change Over Time 2008–2024  *(A — extension)*
 
-- [ ] **7.1** `src/analysis/temporal.py`: per county, compute the margin in each year, the **shift** between consecutive elections, the total shift 2008→2024, and whether the county **flipped** (and in which year).
-- [ ] **7.2** Statewide polarization trend: the std. dev. of county margins, the count of landslide counties (|margin| > 20), and the mean |margin| per year. Line chart for the report.
-- [ ] **7.3** **Cluster migration:** apply `cluster_pipeline.joblib` to each year's features to see which counties changed "type" over time, shown as a Sankey diagram or transition table.
-- [ ] **7.4** **What predicts the shift?** Regress or correlate the 2008→2024 margin shift on the 2008-baseline features (e.g. education, manufacturing share). This is not leakage, because the target is the *change*, not the level. Keep the method simple (correlation and a ridge/LR model) and report it descriptively.
-- [ ] **7.5** Save the outputs to `outputs/temporal/` (contract above) for the app.
+- [x] **7.1** `src/analysis/temporal.py`: per county, compute the margin in each year, the **shift** between consecutive elections, the total shift 2008→2024, and whether the county **flipped** (and in which year).
+- [x] **7.2** Statewide polarization trend: the std. dev. of county margins, the count of landslide counties (|margin| > 20), and the mean |margin| per year. Line chart for the report.
+- [x] **7.3** **Cluster migration:** apply `cluster_pipeline.joblib` to each year's features to see which counties changed "type" over time, shown as a Sankey diagram or transition table.
+- [x] **7.4** **What predicts the shift?** Regress or correlate the 2008→2024 margin shift on the 2008-baseline features (e.g. education, manufacturing share). This is not leakage, because the target is the *change*, not the level. Keep the method simple (correlation and a ridge/LR model) and report it descriptively.
+- [x] **7.5** Save the outputs to `outputs/temporal/` (contract above) for the app.
 
 ---
 
