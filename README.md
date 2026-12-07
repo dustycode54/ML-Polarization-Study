@@ -49,6 +49,9 @@ jupyter nbconvert --to notebook --execute --inplace notebooks/04_classification.
 jupyter nbconvert --to notebook --execute --inplace notebooks/05_extra_models.ipynb     # capacity / bias-variance write-up
 # 7. Change over time (Phase 7) -> outputs/temporal/*.csv and trend/transition figures
 python -m src.analysis.temporal
+# 8. Clustering method comparison (Phase 8) -> outputs/cluster_comparison/*.csv, dendrogram / k-distance / method figures
+python -m src.analysis.cluster_compare
+jupyter nbconvert --to notebook --execute --inplace notebooks/06_cluster_comparison.ipynb  # K-means vs Ward vs DBSCAN write-up
 pytest                          # run tests
 streamlit run app/streamlit_app.py   # run the app locally (Phase 10)
 ```

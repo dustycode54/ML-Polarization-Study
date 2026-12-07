@@ -34,6 +34,7 @@ Agreeing on these file formats early lets all three members work in parallel. **
 | `outputs/shap_values.csv` | B | C | `fips`, `year`, one SHAP column per feature (`MODEL_FEATURES`). Explains `classifier.joblib` in its raw units (log-odds of R for LR); `metrics.json["shap"]` has the units and `base_value` |
 | `outputs/metrics.json` | B | C | Per model (`models.<name>`): `best_params`, `grid_cv` / `nested_cv` mean ± std of every `SCORING` metric, `seed_robustness`, `temporal_holdout`, pooled out-of-fold `oof` scores, `confusion_matrix_oof`, `curves_oof` (ROC and PR-for-D points). Top level: `final_model`, `final_model_rule`, `final_model_if_extra_eligible`, `headline_metric`, `shap`, `capacity` (Phase 6 train-vs-CV gaps and validation curves). Phase 6 adds `svm_linear`, `svm_rbf`, `mlp` to `models` |
 | `outputs/temporal/*.csv` | A | B, C | Margin shifts, flips and cluster migration per county |
+| `outputs/cluster_comparison/cluster_methods.csv` | A | B, C | One row per county-year: `fips`, `county`, `year`, `kmeans`, `hierarchical`, `hierarchical_name`, `dbscan` (−1 = noise), `dbscan_noise` (0/1). Method scores, ARI and crosstab in the same folder |
 
 Use `random_state=42` everywhere so results can be reproduced.
 
@@ -204,9 +205,17 @@ Target: `winner` (binary). Main training set: all 5 years stacked, grouped CV by
 
 ## Phase 8 — Clustering Method Comparison  *(A — extension)*
 
-- [ ] **8.1** **Hierarchical (agglomerative)** on the same scaled PCA features: Ward linkage, plus a **dendrogram** of all 67 counties labeled by name (good report figure). Cut it at the same k as K-means.
-- [ ] **8.2** **DBSCAN**: tune `eps` with a k-distance plot and try `min_samples` 3–5. Counties labeled **noise** are a second, independent outlier signal for Phase 9.
-- [ ] **8.3** Compare the methods: silhouette score for each, an **adjusted Rand index** between the label sets, and a crosstab of K-means vs hierarchical. Discuss deterministic vs non-deterministic methods, cluster shapes, and outlier handling (L9).
+- [x] **8.1** **Hierarchical (agglomerative)** on the same scaled PCA features: Ward linkage, plus a **dendrogram** of all 67 counties labeled by name (good report figure). Cut it at the same k as K-means.
+  - `src/analysis/cluster_compare.py` clusters the 2024 PC scores from `cluster_pipeline.joblib`, so all three methods see the same space. Ward ids are matched to the K-means ids (Hungarian on the crosstab) so the Phase 4 names apply. → `outputs/figures/cluster_dendrogram.png` (branch colour = Ward, label colour = K-means).
+  - Ward: 38 / 19 / 10. It agrees with K-means on 64 of 67 counties (ARI 0.87): **Perry** and **Union** move rural → suburban, **Monroe** urban → suburban.
+- [x] **8.2** **DBSCAN**: tune `eps` with a k-distance plot and try `min_samples` 3–5. Counties labeled **noise** are a second, independent outlier signal for Phase 9.
+  - **`eps = 3.0`, `min_samples = 4`**: the knee of the 4-distance curve, and the only `eps` on the grid where the noise set is the same for every `min_samples` 3–5. → `cluster_kdistance.png`, `dbscan_grid.csv`.
+  - **DBSCAN finds one cluster** (62 counties) plus **5 noise**: Philadelphia, Cameron, Centre, Monroe, Pike. Every `eps` ≥ 2.75 gives one cluster: the counties are a continuum with no density gap between the K-means types.
+  - Other years: 1-NN to the 2024 counties (hierarchical) and "within `eps` of a 2024 core county" (DBSCAN); both reproduce the 2024 labels. Noise in ≥ 4 of 5 elections: Philadelphia, Cameron, Centre, Forest. `dbscan_noise` per county-year is in `cluster_methods.csv` for 9.2.
+- [x] **8.3** Compare the methods: silhouette score for each, an **adjusted Rand index** between the label sets, and a crosstab of K-means vs hierarchical. Discuss deterministic vs non-deterministic methods, cluster shapes, and outlier handling (L9).
+  - Silhouette: K-means 0.336, Ward 0.326, DBSCAN undefined (one cluster). ARI: K-means–Ward 0.87, either vs DBSCAN < 0.1. ARI with the 2024 winner: 0.29 / 0.27 / 0.17. → `method_scores.csv`, `method_ari.csv`, `kmeans_vs_hierarchical.csv`, `cluster_methods_pca.png`.
+  - Determinism: K-means with a single random start reproduces the saved partition in only 1 of 10 seeds (ARI down to 0.31); `n_init = 50` is what makes it stable. Ward and DBSCAN are deterministic.
+  - **Conclusion:** the three types are robust to the method, but they summarize a rural–urban continuum rather than separate groups. Write-up: [notebooks/06_cluster_comparison.ipynb](../../notebooks/06_cluster_comparison.ipynb).
 
 ---
 

@@ -1,0 +1,4 @@
+method,label,n_clusters,n_noise,cluster_sizes,silhouette,davies_bouldin,ari_vs_winner,deterministic
+kmeans,K-means (k = 3),3,0,40 / 16 / 11,0.3363,1.2369,0.286,False
+hierarchical,"Hierarchical (Ward, k = 3)",3,0,38 / 19 / 10,0.3261,1.2565,0.2691,True
+dbscan,"DBSCAN (eps = 3.0, min_samples = 4)",1,5,62,,,0.1686,True
