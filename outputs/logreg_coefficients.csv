@@ -1,0 +1,16 @@
+,coef,odds_ratio_per_sd,direction
+pct_ag_mining,1.4494,4.2604,R
+pct_foreign_born,-1.4021,0.2461,D
+pct_veterans,-0.935,0.3926,D
+log_density,-0.7598,0.4677,D
+pct_bachelors,-0.6517,0.5212,D
+median_age,0.5481,1.7299,R
+pct_manufacturing,-0.4862,0.615,D
+pct_black,-0.4492,0.6382,D
+pct_owner_occupied,0.4239,1.5279,R
+pct_poverty,-0.3638,0.695,D
+unemployment_rate,-0.2764,0.7585,D
+pct_hispanic,0.2716,1.3121,R
+rucc,-0.0992,0.9056,D
+log_income,-0.0975,0.9071,D
+pop_change_pct,0.0908,1.0951,R

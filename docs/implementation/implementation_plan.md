@@ -31,8 +31,8 @@ Agreeing on these file formats early lets all three members work in parallel. **
 | `models/classifier.joblib` | B | C | Fitted sklearn `Pipeline` (preprocessing + best classifier). `predict_proba` on a DataFrame with the feature columns |
 | `models/cluster_pipeline.joblib` | B | C | Fitted `Pipeline` (year aligner → scaler → PCA → KMeans). `predict(df)` → cluster id; `[:-1].transform(df)` → PC scores. Input: dataset rows with `year`, or feature-only rows (treated as 2024) |
 | `outputs/county_results.csv` | B | C | `fips`, `county`, `year`, `actual_winner`, `pred_winner`, `p_rep`, `cluster`, `cluster_name`, `pc1`, `pc2`, `is_outlier`, `outlier_reason` |
-| `outputs/shap_values.csv` | B | C | `fips`, `year`, one SHAP column per feature |
-| `outputs/metrics.json` | B | C | CV metrics per model (accuracy, precision, recall, F1, ROC-AUC, PR-AUC) |
+| `outputs/shap_values.csv` | B | C | `fips`, `year`, one SHAP column per feature (`MODEL_FEATURES`). Explains `classifier.joblib` in its raw units (log-odds of R for LR); `metrics.json["shap"]` has the units and `base_value` |
+| `outputs/metrics.json` | B | C | Per model (`models.<name>`): `best_params`, `grid_cv` / `nested_cv` mean ± std of every `SCORING` metric, `seed_robustness`, `temporal_holdout`, pooled out-of-fold `oof` scores, `confusion_matrix_oof`, `curves_oof` (ROC and PR-for-D points). Top level: `final_model`, `headline_metric`, `shap` |
 | `outputs/temporal/*.csv` | A | B, C | Margin shifts, flips and cluster migration per county |
 
 Use `random_state=42` everywhere so results can be reproduced.
@@ -147,20 +147,31 @@ Target elections: **2008, 2012, 2016, 2020, 2024**, which gives 67 counties × 5
 
 Target: `winner` (binary). Main training set: all 5 years stacked, grouped CV by county.
 
-- [ ] **5.1** `src/models/train.py` trains each model inside the shared preprocessing pipeline with `GridSearchCV(cv=get_cv(), scoring=SCORING, refit="pr_auc_d")`, because PR-AUC (for the D minority class) is the better score when classes are this imbalanced:
+- [x] **5.1** `src/models/train.py` trains each model inside the shared preprocessing pipeline with `GridSearchCV(cv=get_cv(), scoring=SCORING, refit="pr_auc_d")`, because PR-AUC (for the D minority class) is the better score when classes are this imbalanced:
   - **Logistic Regression** (L1 and L2; `C` grid; `class_weight="balanced"`)
   - **Decision Tree** (`max_depth` 2–5, `min_samples_leaf`; balanced)
   - **Random Forest** (`n_estimators`, `max_depth`, `max_features`; balanced)
   - **Gradient Boosting** and **XGBoost** (`learning_rate`, `n_estimators`, `max_depth`; `scale_pos_weight` for XGB)
   - *(optional)* soft `VotingClassifier` of LR + RF + GBM
-- [ ] **5.2** Baselines for comparison: majority class (always "R") and an LR on PCA components only.
-- [ ] **5.3** `src/models/evaluate.py`: for each model, report the CV mean ± std of accuracy, precision, recall, F1, ROC-AUC and PR-AUC; plot the confusion matrix, ROC curve and PR curve. Save the numbers to `outputs/metrics.json` and the figures to `outputs/figures/`.
-- [ ] **5.4** **Temporal holdout check:** train on 2008–2020 and test on 2024, reporting the same metrics. This shows whether the model generalizes to a new election.
-- [ ] **5.5** Interpretability:
+  - sklearn 1.8+ deprecates `penalty`, so L1 vs L2 is `l1_ratio` ∈ {1, 0}. `GradientBoostingClassifier` has no class weights (its ranking scores are unaffected).
+  - Besides the grid score, every model is scored with **nested CV** (the grid search re-run inside each outer fold), because the grid score is about 0.07 optimistic for LR and XGBoost. Nested CV is the honest number. A **10-seed** re-run of the CV checks that the ranking does not depend on one fold split.
+- [x] **5.2** Baselines for comparison: majority class (always "R") and an LR on PCA components only.
+  - Always-R: PR-AUC(D) 0.19. LR on 5 PCs: 0.876 nested on seed 42 (the best single number), but 0.852 averaged over 10 fold seeds, below LR, the ensemble and XGBoost. Its seed-42 result came from that fold split.
+- [x] **5.3** `src/models/evaluate.py`: for each model, report the CV mean ± std of accuracy, precision, recall, F1, ROC-AUC and PR-AUC; plot the confusion matrix, ROC curve and PR curve. Save the numbers to `outputs/metrics.json` and the figures to `outputs/figures/`.
+  - Figures: `clf_comparison.png`, `clf_roc_pr.png`, `clf_confusion_matrices.png`. Curves and confusion matrices use pooled out-of-fold predictions (`outputs/oof_predictions.csv`).
+  - Nested PR-AUC(D): ensemble 0.833, LR 0.818, GB 0.812, XGB 0.786, RF 0.752, tree 0.643. Fold SDs are 0.11–0.22, because each test fold has about 13 D county-years from only 3–4 counties.
+- [x] **5.4** **Temporal holdout check:** train on 2008–2020 and test on 2024, reporting the same metrics. This shows whether the model generalizes to a new election.
+  - LR: ROC-AUC 0.98, PR-AUC(D) 0.93, and all 9 D counties found. All 7 errors are R counties predicted D (Bucks, Berks, Northampton, Erie, Luzerne, Monroe, Cumberland): the model lags the 2016–2024 rightward shift.
+- [x] **5.5** Interpretability (`src/models/interpret.py`):
   - LR standardized coefficients (sign and size of each effect)
   - plot of the shallow decision tree (`plot_tree`) for human-readable rules
   - **SHAP** summary plot for the best tree model, plus per-county SHAP values → `outputs/shap_values.csv`
-- [ ] **5.6** Choose the final model (balancing PR-AUC and interpretability), refit it on all data, and save `models/classifier.joblib`.
+  - Top LR effects: farming/mining share (towards R, OR 4.3 per SD), foreign-born share, density, education (towards D) and age (towards R). `pct_veterans`, `pct_manufacturing` and `pct_hispanic` have the opposite sign from their simple correlation with R wins (collinearity suppression); flag this in the report's causation discussion. The tree's first split is foreign-born ≤ 4.4%.
+  - `shap_values.csv` explains the **final model** (LR, log-odds units; `base_value` is in `metrics.json["shap"]`), so it matches what the app predicts. The tree-model SHAP plot uses gradient boosting (the best tree model by nested PR-AUC).
+- [x] **5.6** Choose the final model (balancing PR-AUC and interpretability), refit it on all data, and save `models/classifier.joblib`.
+  - *Rule* (`choose_final`): the most interpretable model within one standard error of the best nested PR-AUC(D). **Logistic regression (L2, C = 0.3, balanced)** is within 1 SE of the ensemble. It is also first on the 10-seed average and on the 2024 holdout.
+  - `county_results.csv` `pred_winner` / `p_rep` are **out-of-fold** predictions, so Phase 9 outliers are not hidden by memorization. Out-of-fold accuracy is 92.5% (25 of 335 wrong), and 60 of 64 D county-years are found.
+  - Write-up: [notebooks/04_classification.ipynb](../../notebooks/04_classification.ipynb).
 
 ---
 
