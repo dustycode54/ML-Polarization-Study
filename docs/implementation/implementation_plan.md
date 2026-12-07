@@ -112,14 +112,16 @@ Target elections: **2008, 2012, 2016, 2020, 2024**, which gives 67 counties × 5
 
 ## Phase 3 — Preprocessing Pipeline & Feature Selection  *(B)*
 
-- [ ] **3.1** `src/features/preprocess.py`: build a `ColumnTransformer` (numeric → `SimpleImputer(median)` + `StandardScaler`; ordinal → passthrough or scaled) and wrap it in a `Pipeline` so it can be reused by every model.
-- [ ] **3.2** **CV strategy:** `StratifiedGroupKFold(n_splits=5)` with `groups=fips`, so no county appears in both train and test. Write one helper `get_cv()` and use it everywhere.
-- [ ] **3.3** Feature selection comparison (L7), in `notebooks/02_feature_selection.ipynb`:
+- [x] **3.1** `src/features/preprocess.py`: build a `ColumnTransformer` (numeric → `SimpleImputer(median)` + `StandardScaler`; ordinal → passthrough or scaled) and wrap it in a `Pipeline` so it can be reused by every model.
+- [x] **3.2** **CV strategy:** `StratifiedGroupKFold(n_splits=5)` with `groups=fips`, so no county appears in both train and test. Write one helper `get_cv()` and use it everywhere.
+- [x] **3.3** Feature selection comparison (L7), in `notebooks/02_feature_selection.ipynb`:
   - unsupervised: drop the redundant features found in 2.6
   - filter: `SelectKBest(f_classif)` and `mutual_info_classif`, reporting the ranked scores
   - wrapper: `RFE(LogisticRegression)`
   - intrinsic: random-forest importances
   - put the rankings side by side in one table and pick the final set (or keep all features if the models are regularized)
+  - *Decision:* the 15-feature `REDUCED_FEATURES`, exported as `MODEL_FEATURES` in `src/features/preprocess.py`. It scored best for LR and RF averaged over 10 CV seeds and removes the collinear pairs.
+- **Notes for Phases 4–9:** build every model with `make_pipeline(estimator, MODEL_FEATURES)` and evaluate it with `get_cv()` + `groups=fips`. The headline score is `PR_AUC_D` (PR-AUC for the D minority class), because PR-AUC for R is about 0.98 for any model. Use the shared `SCORING` dict. Never use `make_scorer(..., pos_label=0)`: sklearn's multi-metric scorer cache ignores `pos_label` and silently inverts the other scores (see the comment in `preprocess.py`; `tests/test_preprocess.py` guards it).
 
 ---
 
@@ -142,7 +144,7 @@ Target elections: **2008, 2012, 2016, 2020, 2024**, which gives 67 counties × 5
 
 Target: `winner` (binary). Main training set: all 5 years stacked, grouped CV by county.
 
-- [ ] **5.1** `src/models/train.py` trains each model inside the shared preprocessing pipeline with `GridSearchCV(cv=get_cv(), scoring="average_precision")`, because PR-AUC is the better score when classes are this imbalanced:
+- [ ] **5.1** `src/models/train.py` trains each model inside the shared preprocessing pipeline with `GridSearchCV(cv=get_cv(), scoring=SCORING, refit="pr_auc_d")`, because PR-AUC (for the D minority class) is the better score when classes are this imbalanced:
   - **Logistic Regression** (L1 and L2; `C` grid; `class_weight="balanced"`)
   - **Decision Tree** (`max_depth` 2–5, `min_samples_leaf`; balanced)
   - **Random Forest** (`n_estimators`, `max_depth`, `max_features`; balanced)

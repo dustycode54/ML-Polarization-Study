@@ -45,6 +45,8 @@ The first three pairs stay above the cutoff in every individual year, not just p
 
 Phase 3.3 compares this reduced set with the filter (`SelectKBest`, mutual information), wrapper (`RFE`) and intrinsic (random forest) rankings, and picks the final set. Regularized models may keep all 18.
 
+**Phase 3.3 outcome:** the classifiers use these 15 features (`MODEL_FEATURES` in `src/features/preprocess.py`). Over 10 CV seeds they had the best mean PR-AUC (D) for both LR (0.907 vs 0.894 for all 18) and RF (0.844 vs 0.829). A `log1p` of the minority shares did not help. See [`notebooks/02_feature_selection.ipynb`](../../notebooks/02_feature_selection.ipynb).
+
 ## Excluded on purpose
 
 - **Past vote margins** (`temporal_prev_margin`) are excluded because of leakage (overview §3). They are used for the Phase 7 temporal extension only. `tests/test_dataset.py` enforces that no vote-derived column is in `FEATURES`.
