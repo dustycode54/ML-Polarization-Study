@@ -1,0 +1,336 @@
+fips,county,year,actual_winner,pred_winner,p_rep,residual,cluster,cluster_name,cluster_majority,centroid_distance,confident_miss,high_residual,cluster_vote,far_centroid,dbscan_noise,n_flags,is_outlier,outlier_reason
+42001,Adams,2008,R,R,0.832,0.168,1,Suburban & exurban,R,2.0457,False,False,False,False,False,0,0,
+42003,Allegheny,2008,D,D,0.0573,0.0573,2,Urban & metro core,D,2.5377,False,False,False,False,False,0,0,
+42005,Armstrong,2008,R,R,0.9891,0.0109,0,Rural & small-town,R,1.1661,False,False,False,False,False,0,0,
+42007,Beaver,2008,R,R,0.5866,0.4134,0,Rural & small-town,R,2.9925,False,False,False,False,False,0,0,
+42009,Bedford,2008,R,R,0.9879,0.0121,0,Rural & small-town,R,1.0093,False,False,False,False,False,0,0,
+42011,Berks,2008,D,D,0.2417,0.2417,2,Urban & metro core,D,2.6392,False,False,False,False,False,0,0,
+42013,Blair,2008,R,R,0.8177,0.1823,0,Rural & small-town,R,2.2092,False,False,False,False,False,0,0,
+42015,Bradford,2008,R,R,0.9804,0.0196,0,Rural & small-town,R,1.1991,False,False,False,False,False,0,0,
+42017,Bucks,2008,D,D,0.1814,0.1814,1,Suburban & exurban,R,2.7663,False,False,True,False,False,1,1,"voted D unlike most of its cluster (Suburban & exurban, majority R)"
+42019,Butler,2008,R,R,0.6798,0.3202,1,Suburban & exurban,R,2.0083,False,False,False,False,False,0,0,
+42021,Cambria,2008,D,R,0.8265,0.8265,0,Rural & small-town,R,2.2328,True,True,True,False,False,3,1,"confident miss: predicted R with p(R) = 0.83, actual D; voted D unlike most of its cluster (Rural & small-town, majority R)"
+42023,Cameron,2008,R,R,0.6841,0.3159,0,Rural & small-town,R,4.2442,False,False,False,True,True,2,1,unusual profile: top 5% distance from its cluster centre; DBSCAN noise point
+42025,Carbon,2008,D,R,0.8857,0.8857,0,Rural & small-town,R,2.8537,True,True,True,False,False,3,1,"confident miss: predicted R with p(R) = 0.89, actual D; voted D unlike most of its cluster (Rural & small-town, majority R)"
+42027,Centre,2008,D,D,0.0745,0.0745,2,Urban & metro core,D,4.7234,False,False,False,True,True,2,1,unusual profile: top 5% distance from its cluster centre; DBSCAN noise point
+42029,Chester,2008,D,D,0.1125,0.1125,1,Suburban & exurban,R,4.1182,False,False,True,False,False,1,1,"voted D unlike most of its cluster (Suburban & exurban, majority R)"
+42031,Clarion,2008,R,R,0.9557,0.0443,0,Rural & small-town,R,1.2577,False,False,False,False,False,0,0,
+42033,Clearfield,2008,R,R,0.9802,0.0198,0,Rural & small-town,R,1.5255,False,False,False,False,False,0,0,
+42035,Clinton,2008,R,R,0.8259,0.1741,0,Rural & small-town,R,1.6331,False,False,False,False,False,0,0,
+42037,Columbia,2008,R,R,0.7164,0.2836,0,Rural & small-town,R,2.3251,False,False,False,False,False,0,0,
+42039,Crawford,2008,R,R,0.9846,0.0154,0,Rural & small-town,R,1.1412,False,False,False,False,False,0,0,
+42041,Cumberland,2008,R,D,0.0621,0.9379,1,Suburban & exurban,R,1.3459,True,True,False,False,False,2,1,"confident miss: predicted D with p(R) = 0.06, actual R"
+42043,Dauphin,2008,D,D,0.1098,0.1098,2,Urban & metro core,D,0.9773,False,False,False,False,False,0,0,
+42045,Delaware,2008,D,D,0.0128,0.0128,2,Urban & metro core,D,3.0598,False,False,False,False,False,0,0,
+42047,Elk,2008,D,R,0.9993,0.9993,0,Rural & small-town,R,3.123,True,True,True,False,False,3,1,"confident miss: predicted R with p(R) = 1.00, actual D; voted D unlike most of its cluster (Rural & small-town, majority R)"
+42049,Erie,2008,D,D,0.2715,0.2715,2,Urban & metro core,D,3.1275,False,False,False,False,False,0,0,
+42051,Fayette,2008,R,R,0.8912,0.1088,0,Rural & small-town,R,3.2972,False,False,False,False,False,0,0,
+42053,Forest,2008,R,R,0.9799,0.0201,0,Rural & small-town,R,4.1715,False,False,False,False,True,1,1,DBSCAN noise point
+42055,Franklin,2008,R,R,0.9021,0.0979,1,Suburban & exurban,R,1.621,False,False,False,False,False,0,0,
+42057,Fulton,2008,R,R,0.9969,0.0031,0,Rural & small-town,R,2.3155,False,False,False,False,False,0,0,
+42059,Greene,2008,R,R,0.9995,0.0005,0,Rural & small-town,R,3.0376,False,False,False,False,False,0,0,
+42061,Huntingdon,2008,R,R,0.9867,0.0133,0,Rural & small-town,R,0.9692,False,False,False,False,False,0,0,
+42063,Indiana,2008,R,R,0.9935,0.0065,0,Rural & small-town,R,2.8554,False,False,False,False,False,0,0,
+42065,Jefferson,2008,R,R,0.9915,0.0085,0,Rural & small-town,R,0.9798,False,False,False,False,False,0,0,
+42067,Juniata,2008,R,R,0.9982,0.0018,0,Rural & small-town,R,2.5814,False,False,False,False,False,0,0,
+42069,Lackawanna,2008,D,D,0.3525,0.3525,1,Suburban & exurban,R,3.0525,False,False,True,False,False,1,1,"voted D unlike most of its cluster (Suburban & exurban, majority R)"
+42071,Lancaster,2008,R,R,0.7588,0.2412,1,Suburban & exurban,R,2.2765,False,False,False,False,False,0,0,
+42073,Lawrence,2008,R,R,0.8143,0.1857,0,Rural & small-town,R,1.6964,False,False,False,False,False,0,0,
+42075,Lebanon,2008,R,R,0.7983,0.2017,1,Suburban & exurban,R,1.661,False,False,False,False,False,0,0,
+42077,Lehigh,2008,D,D,0.066,0.066,2,Urban & metro core,D,2.7355,False,False,False,False,False,0,0,
+42079,Luzerne,2008,D,D,0.3643,0.3643,1,Suburban & exurban,R,3.344,False,False,True,False,False,1,1,"voted D unlike most of its cluster (Suburban & exurban, majority R)"
+42081,Lycoming,2008,R,R,0.59,0.41,0,Rural & small-town,R,2.1299,False,False,False,False,False,0,0,
+42083,Mckean,2008,R,R,0.9628,0.0372,0,Rural & small-town,R,1.3881,False,False,False,False,False,0,0,
+42085,Mercer,2008,R,R,0.631,0.369,0,Rural & small-town,R,1.8503,False,False,False,False,False,0,0,
+42087,Mifflin,2008,R,R,0.9655,0.0345,0,Rural & small-town,R,1.3909,False,False,False,False,False,0,0,
+42089,Monroe,2008,D,D,0.1021,0.1021,2,Urban & metro core,D,3.5175,False,False,False,False,False,0,0,
+42091,Montgomery,2008,D,D,0.0288,0.0288,1,Suburban & exurban,R,3.792,False,False,True,False,False,1,1,"voted D unlike most of its cluster (Suburban & exurban, majority R)"
+42093,Montour,2008,R,R,0.7521,0.2479,1,Suburban & exurban,R,2.5864,False,False,False,False,False,0,0,
+42095,Northampton,2008,D,D,0.1977,0.1977,1,Suburban & exurban,R,1.6868,False,False,True,False,False,1,1,"voted D unlike most of its cluster (Suburban & exurban, majority R)"
+42097,Northumberland,2008,R,R,0.8671,0.1329,0,Rural & small-town,R,1.8329,False,False,False,False,False,0,0,
+42099,Perry,2008,R,R,0.9858,0.0142,0,Rural & small-town,R,2.7409,False,False,False,False,False,0,0,
+42101,Philadelphia,2008,D,D,0.0001,0.0001,2,Urban & metro core,D,8.494,False,False,False,True,True,2,1,unusual profile: top 5% distance from its cluster centre; DBSCAN noise point
+42103,Pike,2008,R,D,0.3038,0.6962,1,Suburban & exurban,R,2.9765,False,False,False,False,True,1,1,DBSCAN noise point
+42105,Potter,2008,R,R,0.9872,0.0128,0,Rural & small-town,R,2.7398,False,False,False,False,False,0,0,
+42107,Schuylkill,2008,R,R,0.947,0.053,0,Rural & small-town,R,1.484,False,False,False,False,False,0,0,
+42109,Snyder,2008,R,R,0.9834,0.0166,0,Rural & small-town,R,2.0933,False,False,False,False,False,0,0,
+42111,Somerset,2008,R,R,0.9983,0.0017,0,Rural & small-town,R,0.9411,False,False,False,False,False,0,0,
+42113,Sullivan,2008,R,R,0.9962,0.0038,0,Rural & small-town,R,3.3417,False,False,False,False,False,0,0,
+42115,Susquehanna,2008,R,R,0.9985,0.0015,0,Rural & small-town,R,1.3636,False,False,False,False,False,0,0,
+42117,Tioga,2008,R,R,0.9938,0.0062,0,Rural & small-town,R,0.5454,False,False,False,False,False,0,0,
+42119,Union,2008,R,R,0.8262,0.1738,1,Suburban & exurban,R,3.2136,False,False,False,False,False,0,0,
+42121,Venango,2008,R,R,0.9077,0.0923,0,Rural & small-town,R,1.4501,False,False,False,False,False,0,0,
+42123,Warren,2008,R,R,0.9743,0.0257,0,Rural & small-town,R,1.4567,False,False,False,False,False,0,0,
+42125,Washington,2008,R,R,0.8869,0.1131,1,Suburban & exurban,R,2.6903,False,False,False,False,False,0,0,
+42127,Wayne,2008,R,R,0.917,0.083,0,Rural & small-town,R,2.571,False,False,False,False,False,0,0,
+42129,Westmoreland,2008,R,R,0.7293,0.2707,1,Suburban & exurban,R,2.8453,False,False,False,False,False,0,0,
+42131,Wyoming,2008,R,R,0.9655,0.0345,0,Rural & small-town,R,1.4713,False,False,False,False,False,0,0,
+42133,York,2008,R,D,0.4941,0.5059,1,Suburban & exurban,R,0.8714,False,False,False,False,False,0,0,
+42001,Adams,2012,R,R,0.8838,0.1162,1,Suburban & exurban,R,2.184,False,False,False,False,False,0,0,
+42003,Allegheny,2012,D,D,0.0492,0.0492,2,Urban & metro core,D,2.5142,False,False,False,False,False,0,0,
+42005,Armstrong,2012,R,R,0.9905,0.0095,0,Rural & small-town,R,1.3837,False,False,False,False,False,0,0,
+42007,Beaver,2012,R,R,0.5708,0.4292,0,Rural & small-town,R,2.9694,False,False,False,False,False,0,0,
+42009,Bedford,2012,R,R,0.9945,0.0055,0,Rural & small-town,R,1.0245,False,False,False,False,False,0,0,
+42011,Berks,2012,R,D,0.1598,0.8402,2,Urban & metro core,D,2.4992,True,True,True,False,False,3,1,"confident miss: predicted D with p(R) = 0.16, actual R; voted R unlike most of its cluster (Urban & metro core, majority D)"
+42013,Blair,2012,R,R,0.7567,0.2433,0,Rural & small-town,R,2.2559,False,False,False,False,False,0,0,
+42015,Bradford,2012,R,R,0.9932,0.0068,0,Rural & small-town,R,1.4276,False,False,False,False,False,0,0,
+42017,Bucks,2012,D,D,0.1765,0.1765,1,Suburban & exurban,R,2.5737,False,False,True,False,False,1,1,"voted D unlike most of its cluster (Suburban & exurban, majority R)"
+42019,Butler,2012,R,R,0.6799,0.3201,1,Suburban & exurban,R,1.9942,False,False,False,False,False,0,0,
+42021,Cambria,2012,R,R,0.8561,0.1439,0,Rural & small-town,R,2.1728,False,False,False,False,False,0,0,
+42023,Cameron,2012,R,R,0.8899,0.1101,0,Rural & small-town,R,4.3616,False,False,False,True,False,1,1,unusual profile: top 5% distance from its cluster centre
+42025,Carbon,2012,R,R,0.8523,0.1477,0,Rural & small-town,R,3.0796,False,False,False,False,False,0,0,
+42027,Centre,2012,D,D,0.0653,0.0653,2,Urban & metro core,D,4.6413,False,False,False,True,True,2,1,unusual profile: top 5% distance from its cluster centre; DBSCAN noise point
+42029,Chester,2012,R,D,0.1013,0.8987,1,Suburban & exurban,R,4.0619,True,True,False,False,False,2,1,"confident miss: predicted D with p(R) = 0.10, actual R"
+42031,Clarion,2012,R,R,0.9483,0.0517,0,Rural & small-town,R,1.8321,False,False,False,False,False,0,0,
+42033,Clearfield,2012,R,R,0.9807,0.0193,0,Rural & small-town,R,1.3461,False,False,False,False,False,0,0,
+42035,Clinton,2012,R,R,0.912,0.088,0,Rural & small-town,R,1.6957,False,False,False,False,False,0,0,
+42037,Columbia,2012,R,R,0.6423,0.3577,0,Rural & small-town,R,2.5515,False,False,False,False,False,0,0,
+42039,Crawford,2012,R,R,0.9813,0.0187,0,Rural & small-town,R,1.404,False,False,False,False,False,0,0,
+42041,Cumberland,2012,R,D,0.0609,0.9391,1,Suburban & exurban,R,1.1985,True,True,False,False,False,2,1,"confident miss: predicted D with p(R) = 0.06, actual R"
+42043,Dauphin,2012,D,D,0.0657,0.0657,2,Urban & metro core,D,0.7511,False,False,False,False,False,0,0,
+42045,Delaware,2012,D,D,0.0069,0.0069,2,Urban & metro core,D,2.9275,False,False,False,False,False,0,0,
+42047,Elk,2012,R,R,0.9997,0.0003,0,Rural & small-town,R,3.5813,False,False,False,False,False,0,0,
+42049,Erie,2012,D,D,0.2238,0.2238,2,Urban & metro core,D,3.1021,False,False,False,False,False,0,0,
+42051,Fayette,2012,R,R,0.8946,0.1054,0,Rural & small-town,R,3.1374,False,False,False,False,False,0,0,
+42053,Forest,2012,R,R,0.999,0.001,0,Rural & small-town,R,4.0753,False,False,False,False,True,1,1,DBSCAN noise point
+42055,Franklin,2012,R,R,0.8278,0.1722,1,Suburban & exurban,R,1.609,False,False,False,False,False,0,0,
+42057,Fulton,2012,R,R,0.9974,0.0026,0,Rural & small-town,R,2.298,False,False,False,False,False,0,0,
+42059,Greene,2012,R,R,0.9997,0.0003,0,Rural & small-town,R,2.8703,False,False,False,False,False,0,0,
+42061,Huntingdon,2012,R,R,0.9809,0.0191,0,Rural & small-town,R,1.0628,False,False,False,False,False,0,0,
+42063,Indiana,2012,R,R,0.9831,0.0169,0,Rural & small-town,R,2.6588,False,False,False,False,False,0,0,
+42065,Jefferson,2012,R,R,0.994,0.006,0,Rural & small-town,R,1.0604,False,False,False,False,False,0,0,
+42067,Juniata,2012,R,R,0.9971,0.0029,0,Rural & small-town,R,2.4618,False,False,False,False,False,0,0,
+42069,Lackawanna,2012,D,D,0.2492,0.2492,1,Suburban & exurban,R,2.9838,False,False,True,False,False,1,1,"voted D unlike most of its cluster (Suburban & exurban, majority R)"
+42071,Lancaster,2012,R,R,0.7281,0.2719,1,Suburban & exurban,R,2.2138,False,False,False,False,False,0,0,
+42073,Lawrence,2012,R,R,0.7981,0.2019,0,Rural & small-town,R,1.5543,False,False,False,False,False,0,0,
+42075,Lebanon,2012,R,R,0.7897,0.2103,1,Suburban & exurban,R,1.8775,False,False,False,False,False,0,0,
+42077,Lehigh,2012,D,D,0.0447,0.0447,2,Urban & metro core,D,2.7564,False,False,False,False,False,0,0,
+42079,Luzerne,2012,D,D,0.1455,0.1455,2,Urban & metro core,D,3.4192,False,False,False,False,False,0,0,
+42081,Lycoming,2012,R,R,0.6709,0.3291,0,Rural & small-town,R,1.9712,False,False,False,False,False,0,0,
+42083,Mckean,2012,R,R,0.9687,0.0313,0,Rural & small-town,R,1.7065,False,False,False,False,False,0,0,
+42085,Mercer,2012,R,R,0.6654,0.3346,0,Rural & small-town,R,1.9433,False,False,False,False,False,0,0,
+42087,Mifflin,2012,R,R,0.9665,0.0335,0,Rural & small-town,R,1.5758,False,False,False,False,False,0,0,
+42089,Monroe,2012,D,D,0.088,0.088,2,Urban & metro core,D,3.5683,False,False,False,False,True,1,1,DBSCAN noise point
+42091,Montgomery,2012,D,D,0.0162,0.0162,1,Suburban & exurban,R,3.8427,False,False,True,False,False,1,1,"voted D unlike most of its cluster (Suburban & exurban, majority R)"
+42093,Montour,2012,R,R,0.8726,0.1274,1,Suburban & exurban,R,2.4008,False,False,False,False,False,0,0,
+42095,Northampton,2012,D,D,0.1333,0.1333,1,Suburban & exurban,R,1.9176,False,False,True,False,False,1,1,"voted D unlike most of its cluster (Suburban & exurban, majority R)"
+42097,Northumberland,2012,R,R,0.8544,0.1456,0,Rural & small-town,R,1.6975,False,False,False,False,False,0,0,
+42099,Perry,2012,R,R,0.9879,0.0121,0,Rural & small-town,R,2.8517,False,False,False,False,False,0,0,
+42101,Philadelphia,2012,D,D,0.0,0.0,2,Urban & metro core,D,8.8557,False,False,False,True,True,2,1,unusual profile: top 5% distance from its cluster centre; DBSCAN noise point
+42103,Pike,2012,R,D,0.4123,0.5877,1,Suburban & exurban,R,3.7617,False,False,False,False,False,0,0,
+42105,Potter,2012,R,R,0.9971,0.0029,0,Rural & small-town,R,2.5153,False,False,False,False,False,0,0,
+42107,Schuylkill,2012,R,R,0.9482,0.0518,0,Rural & small-town,R,1.5076,False,False,False,False,False,0,0,
+42109,Snyder,2012,R,R,0.9871,0.0129,0,Rural & small-town,R,2.2704,False,False,False,False,False,0,0,
+42111,Somerset,2012,R,R,0.9983,0.0017,0,Rural & small-town,R,0.9341,False,False,False,False,False,0,0,
+42113,Sullivan,2012,R,R,0.9983,0.0017,0,Rural & small-town,R,3.3514,False,False,False,False,False,0,0,
+42115,Susquehanna,2012,R,R,0.9994,0.0006,0,Rural & small-town,R,1.9599,False,False,False,False,False,0,0,
+42117,Tioga,2012,R,R,0.9959,0.0041,0,Rural & small-town,R,0.7694,False,False,False,False,False,0,0,
+42119,Union,2012,R,R,0.847,0.153,1,Suburban & exurban,R,2.5969,False,False,False,False,False,0,0,
+42121,Venango,2012,R,R,0.8609,0.1391,0,Rural & small-town,R,1.7145,False,False,False,False,False,0,0,
+42123,Warren,2012,R,R,0.9728,0.0272,0,Rural & small-town,R,1.6639,False,False,False,False,False,0,0,
+42125,Washington,2012,R,R,0.9125,0.0875,1,Suburban & exurban,R,2.5154,False,False,False,False,False,0,0,
+42127,Wayne,2012,R,R,0.9215,0.0785,0,Rural & small-town,R,2.8519,False,False,False,False,False,0,0,
+42129,Westmoreland,2012,R,R,0.7366,0.2634,1,Suburban & exurban,R,2.854,False,False,False,False,False,0,0,
+42131,Wyoming,2012,R,R,0.9675,0.0325,0,Rural & small-town,R,1.345,False,False,False,False,False,0,0,
+42133,York,2012,R,D,0.4348,0.5652,1,Suburban & exurban,R,1.0594,False,False,False,False,False,0,0,
+42001,Adams,2016,R,R,0.9575,0.0425,1,Suburban & exurban,R,1.9838,False,False,False,False,False,0,0,
+42003,Allegheny,2016,D,D,0.0669,0.0669,2,Urban & metro core,D,2.4932,False,False,False,False,False,0,0,
+42005,Armstrong,2016,R,R,0.992,0.008,0,Rural & small-town,R,1.5981,False,False,False,False,False,0,0,
+42007,Beaver,2016,R,R,0.779,0.221,1,Suburban & exurban,R,2.9997,False,False,False,False,False,0,0,
+42009,Bedford,2016,R,R,0.9987,0.0013,0,Rural & small-town,R,1.1189,False,False,False,False,False,0,0,
+42011,Berks,2016,R,D,0.2356,0.7644,2,Urban & metro core,D,2.7059,False,False,True,False,False,1,1,"voted R unlike most of its cluster (Urban & metro core, majority D)"
+42013,Blair,2016,R,R,0.8914,0.1086,0,Rural & small-town,R,2.2718,False,False,False,False,False,0,0,
+42015,Bradford,2016,R,R,0.9937,0.0063,0,Rural & small-town,R,1.0401,False,False,False,False,False,0,0,
+42017,Bucks,2016,D,D,0.2049,0.2049,1,Suburban & exurban,R,2.692,False,False,True,False,False,1,1,"voted D unlike most of its cluster (Suburban & exurban, majority R)"
+42019,Butler,2016,R,R,0.7842,0.2158,1,Suburban & exurban,R,1.8394,False,False,False,False,False,0,0,
+42021,Cambria,2016,R,R,0.9476,0.0524,0,Rural & small-town,R,2.2474,False,False,False,False,False,0,0,
+42023,Cameron,2016,R,R,0.9427,0.0573,0,Rural & small-town,R,5.1439,False,False,False,True,True,2,1,unusual profile: top 5% distance from its cluster centre; DBSCAN noise point
+42025,Carbon,2016,R,R,0.895,0.105,0,Rural & small-town,R,2.1938,False,False,False,False,False,0,0,
+42027,Centre,2016,D,D,0.073,0.073,2,Urban & metro core,D,3.6748,False,False,False,False,True,1,1,DBSCAN noise point
+42029,Chester,2016,D,D,0.2905,0.2905,1,Suburban & exurban,R,4.0924,False,False,True,False,False,1,1,"voted D unlike most of its cluster (Suburban & exurban, majority R)"
+42031,Clarion,2016,R,R,0.9671,0.0329,0,Rural & small-town,R,2.2554,False,False,False,False,False,0,0,
+42033,Clearfield,2016,R,R,0.9941,0.0059,0,Rural & small-town,R,1.302,False,False,False,False,False,0,0,
+42035,Clinton,2016,R,R,0.9335,0.0665,0,Rural & small-town,R,1.7316,False,False,False,False,False,0,0,
+42037,Columbia,2016,R,R,0.8508,0.1492,0,Rural & small-town,R,2.624,False,False,False,False,False,0,0,
+42039,Crawford,2016,R,R,0.9939,0.0061,0,Rural & small-town,R,1.1304,False,False,False,False,False,0,0,
+42041,Cumberland,2016,R,D,0.0718,0.9282,1,Suburban & exurban,R,1.2109,True,True,False,False,False,2,1,"confident miss: predicted D with p(R) = 0.07, actual R"
+42043,Dauphin,2016,D,D,0.0678,0.0678,2,Urban & metro core,D,0.6939,False,False,False,False,False,0,0,
+42045,Delaware,2016,D,D,0.011,0.011,2,Urban & metro core,D,2.9611,False,False,False,False,False,0,0,
+42047,Elk,2016,R,R,0.9998,0.0002,0,Rural & small-town,R,3.5957,False,False,False,False,False,0,0,
+42049,Erie,2016,R,D,0.2483,0.7517,2,Urban & metro core,D,3.16,False,False,True,False,False,1,1,"voted R unlike most of its cluster (Urban & metro core, majority D)"
+42051,Fayette,2016,R,R,0.9815,0.0185,0,Rural & small-town,R,2.8305,False,False,False,False,False,0,0,
+42053,Forest,2016,R,R,0.9985,0.0015,0,Rural & small-town,R,5.9614,False,False,False,True,True,2,1,unusual profile: top 5% distance from its cluster centre; DBSCAN noise point
+42055,Franklin,2016,R,R,0.8849,0.1151,1,Suburban & exurban,R,1.9817,False,False,False,False,False,0,0,
+42057,Fulton,2016,R,R,0.9955,0.0045,0,Rural & small-town,R,2.0863,False,False,False,False,False,0,0,
+42059,Greene,2016,R,R,0.9999,0.0001,0,Rural & small-town,R,3.3231,False,False,False,False,False,0,0,
+42061,Huntingdon,2016,R,R,0.9883,0.0117,0,Rural & small-town,R,0.7222,False,False,False,False,False,0,0,
+42063,Indiana,2016,R,R,0.9876,0.0124,0,Rural & small-town,R,2.5066,False,False,False,False,False,0,0,
+42065,Jefferson,2016,R,R,0.9982,0.0018,0,Rural & small-town,R,1.1355,False,False,False,False,False,0,0,
+42067,Juniata,2016,R,R,0.9982,0.0018,0,Rural & small-town,R,2.3127,False,False,False,False,False,0,0,
+42069,Lackawanna,2016,D,D,0.4802,0.4802,2,Urban & metro core,D,2.8391,False,False,False,False,False,0,0,
+42071,Lancaster,2016,R,R,0.7433,0.2567,1,Suburban & exurban,R,2.2622,False,False,False,False,False,0,0,
+42073,Lawrence,2016,R,R,0.9145,0.0855,0,Rural & small-town,R,1.3911,False,False,False,False,False,0,0,
+42075,Lebanon,2016,R,R,0.8819,0.1181,1,Suburban & exurban,R,1.937,False,False,False,False,False,0,0,
+42077,Lehigh,2016,D,D,0.1086,0.1086,2,Urban & metro core,D,3.0918,False,False,False,False,False,0,0,
+42079,Luzerne,2016,R,D,0.2262,0.7738,2,Urban & metro core,D,2.9017,False,True,True,False,False,2,1,"large residual: p(R) = 0.23, actual R; voted R unlike most of its cluster (Urban & metro core, majority D)"
+42081,Lycoming,2016,R,R,0.9262,0.0738,0,Rural & small-town,R,1.8758,False,False,False,False,False,0,0,
+42083,Mckean,2016,R,R,0.971,0.029,0,Rural & small-town,R,1.6449,False,False,False,False,False,0,0,
+42085,Mercer,2016,R,R,0.8701,0.1299,0,Rural & small-town,R,1.9219,False,False,False,False,False,0,0,
+42087,Mifflin,2016,R,R,0.9738,0.0262,0,Rural & small-town,R,1.8853,False,False,False,False,False,0,0,
+42089,Monroe,2016,D,D,0.3649,0.3649,2,Urban & metro core,D,2.8538,False,False,False,False,False,0,0,
+42091,Montgomery,2016,D,D,0.0223,0.0223,1,Suburban & exurban,R,3.9707,False,False,True,False,False,1,1,"voted D unlike most of its cluster (Suburban & exurban, majority R)"
+42093,Montour,2016,R,R,0.9373,0.0627,1,Suburban & exurban,R,2.1951,False,False,False,False,False,0,0,
+42095,Northampton,2016,R,D,0.2206,0.7794,1,Suburban & exurban,R,1.8966,False,True,False,False,False,1,1,"large residual: p(R) = 0.22, actual R"
+42097,Northumberland,2016,R,R,0.9583,0.0417,0,Rural & small-town,R,1.3662,False,False,False,False,False,0,0,
+42099,Perry,2016,R,R,0.9946,0.0054,1,Suburban & exurban,R,3.186,False,False,False,False,False,0,0,
+42101,Philadelphia,2016,D,D,0.0,0.0,2,Urban & metro core,D,7.5135,False,False,False,True,True,2,1,unusual profile: top 5% distance from its cluster centre; DBSCAN noise point
+42103,Pike,2016,R,R,0.6467,0.3533,1,Suburban & exurban,R,3.0806,False,False,False,False,False,0,0,
+42105,Potter,2016,R,R,0.9996,0.0004,0,Rural & small-town,R,3.0416,False,False,False,False,False,0,0,
+42107,Schuylkill,2016,R,R,0.982,0.018,0,Rural & small-town,R,1.3327,False,False,False,False,False,0,0,
+42109,Snyder,2016,R,R,0.9918,0.0082,0,Rural & small-town,R,3.037,False,False,False,False,False,0,0,
+42111,Somerset,2016,R,R,0.9988,0.0012,0,Rural & small-town,R,1.0816,False,False,False,False,False,0,0,
+42113,Sullivan,2016,R,R,0.9995,0.0005,0,Rural & small-town,R,4.2486,False,False,False,True,False,1,1,unusual profile: top 5% distance from its cluster centre
+42115,Susquehanna,2016,R,R,0.999,0.001,0,Rural & small-town,R,1.8375,False,False,False,False,False,0,0,
+42117,Tioga,2016,R,R,0.999,0.001,0,Rural & small-town,R,0.8687,False,False,False,False,False,0,0,
+42119,Union,2016,R,R,0.946,0.054,1,Suburban & exurban,R,2.687,False,False,False,False,False,0,0,
+42121,Venango,2016,R,R,0.9607,0.0393,0,Rural & small-town,R,1.6937,False,False,False,False,False,0,0,
+42123,Warren,2016,R,R,0.9928,0.0072,0,Rural & small-town,R,1.4154,False,False,False,False,False,0,0,
+42125,Washington,2016,R,R,0.9757,0.0243,1,Suburban & exurban,R,2.3328,False,False,False,False,False,0,0,
+42127,Wayne,2016,R,R,0.9894,0.0106,0,Rural & small-town,R,2.3016,False,False,False,False,False,0,0,
+42129,Westmoreland,2016,R,R,0.8731,0.1269,1,Suburban & exurban,R,2.8602,False,False,False,False,False,0,0,
+42131,Wyoming,2016,R,R,0.9953,0.0047,0,Rural & small-town,R,1.9017,False,False,False,False,False,0,0,
+42133,York,2016,R,R,0.6427,0.3573,1,Suburban & exurban,R,1.1974,False,False,False,False,False,0,0,
+42001,Adams,2020,R,R,0.9641,0.0359,1,Suburban & exurban,R,1.9436,False,False,False,False,False,0,0,
+42003,Allegheny,2020,D,D,0.0372,0.0372,2,Urban & metro core,D,2.3585,False,False,False,False,False,0,0,
+42005,Armstrong,2020,R,R,0.9908,0.0092,0,Rural & small-town,R,1.5,False,False,False,False,False,0,0,
+42007,Beaver,2020,R,R,0.7579,0.2421,0,Rural & small-town,R,3.0515,False,False,False,False,False,0,0,
+42009,Bedford,2020,R,R,0.9981,0.0019,0,Rural & small-town,R,1.2868,False,False,False,False,False,0,0,
+42011,Berks,2020,R,D,0.2286,0.7714,2,Urban & metro core,D,2.8186,False,True,True,False,False,2,1,"large residual: p(R) = 0.23, actual R; voted R unlike most of its cluster (Urban & metro core, majority D)"
+42013,Blair,2020,R,R,0.8615,0.1385,0,Rural & small-town,R,2.303,False,False,False,False,False,0,0,
+42015,Bradford,2020,R,R,0.9961,0.0039,0,Rural & small-town,R,1.3947,False,False,False,False,False,0,0,
+42017,Bucks,2020,D,D,0.1567,0.1567,1,Suburban & exurban,R,2.7693,False,False,True,False,False,1,1,"voted D unlike most of its cluster (Suburban & exurban, majority R)"
+42019,Butler,2020,R,R,0.7529,0.2471,1,Suburban & exurban,R,1.7599,False,False,False,False,False,0,0,
+42021,Cambria,2020,R,R,0.9441,0.0559,0,Rural & small-town,R,2.1954,False,False,False,False,False,0,0,
+42023,Cameron,2020,R,R,0.9925,0.0075,0,Rural & small-town,R,6.1487,False,False,False,True,True,2,1,unusual profile: top 5% distance from its cluster centre; DBSCAN noise point
+42025,Carbon,2020,R,R,0.9171,0.0829,0,Rural & small-town,R,2.247,False,False,False,False,False,0,0,
+42027,Centre,2020,D,D,0.0677,0.0677,2,Urban & metro core,D,3.8644,False,False,False,False,False,0,0,
+42029,Chester,2020,D,D,0.169,0.169,1,Suburban & exurban,R,4.1124,False,False,True,False,False,1,1,"voted D unlike most of its cluster (Suburban & exurban, majority R)"
+42031,Clarion,2020,R,R,0.98,0.02,0,Rural & small-town,R,1.7821,False,False,False,False,False,0,0,
+42033,Clearfield,2020,R,R,0.9883,0.0117,0,Rural & small-town,R,0.9933,False,False,False,False,False,0,0,
+42035,Clinton,2020,R,R,0.9454,0.0546,0,Rural & small-town,R,1.9906,False,False,False,False,False,0,0,
+42037,Columbia,2020,R,R,0.8626,0.1374,0,Rural & small-town,R,2.4808,False,False,False,False,False,0,0,
+42039,Crawford,2020,R,R,0.9954,0.0046,0,Rural & small-town,R,1.4696,False,False,False,False,False,0,0,
+42041,Cumberland,2020,R,D,0.0497,0.9503,1,Suburban & exurban,R,1.3071,True,True,False,False,False,2,1,"confident miss: predicted D with p(R) = 0.05, actual R"
+42043,Dauphin,2020,D,D,0.069,0.069,2,Urban & metro core,D,0.5853,False,False,False,False,False,0,0,
+42045,Delaware,2020,D,D,0.0042,0.0042,2,Urban & metro core,D,2.8217,False,False,False,False,False,0,0,
+42047,Elk,2020,R,R,0.9998,0.0002,0,Rural & small-town,R,3.4919,False,False,False,False,False,0,0,
+42049,Erie,2020,D,D,0.3122,0.3122,2,Urban & metro core,D,3.2766,False,False,False,False,False,0,0,
+42051,Fayette,2020,R,R,0.9775,0.0225,0,Rural & small-town,R,2.648,False,False,False,False,False,0,0,
+42053,Forest,2020,R,R,0.9957,0.0043,0,Rural & small-town,R,4.6858,False,False,False,True,True,2,1,unusual profile: top 5% distance from its cluster centre; DBSCAN noise point
+42055,Franklin,2020,R,R,0.8968,0.1032,1,Suburban & exurban,R,1.8071,False,False,False,False,False,0,0,
+42057,Fulton,2020,R,R,0.9931,0.0069,0,Rural & small-town,R,1.9423,False,False,False,False,False,0,0,
+42059,Greene,2020,R,R,0.9999,0.0001,0,Rural & small-town,R,2.4632,False,False,False,False,False,0,0,
+42061,Huntingdon,2020,R,R,0.9887,0.0113,0,Rural & small-town,R,1.0323,False,False,False,False,False,0,0,
+42063,Indiana,2020,R,R,0.9761,0.0239,0,Rural & small-town,R,2.5386,False,False,False,False,False,0,0,
+42065,Jefferson,2020,R,R,0.9939,0.0061,0,Rural & small-town,R,1.1457,False,False,False,False,False,0,0,
+42067,Juniata,2020,R,R,0.9964,0.0036,0,Rural & small-town,R,2.5792,False,False,False,False,False,0,0,
+42069,Lackawanna,2020,D,D,0.4684,0.4684,2,Urban & metro core,D,2.4135,False,False,False,False,False,0,0,
+42071,Lancaster,2020,R,R,0.7146,0.2854,1,Suburban & exurban,R,1.9802,False,False,False,False,False,0,0,
+42073,Lawrence,2020,R,R,0.8902,0.1098,0,Rural & small-town,R,2.2101,False,False,False,False,False,0,0,
+42075,Lebanon,2020,R,R,0.8117,0.1883,1,Suburban & exurban,R,2.137,False,False,False,False,False,0,0,
+42077,Lehigh,2020,D,D,0.058,0.058,2,Urban & metro core,D,3.1207,False,False,False,False,False,0,0,
+42079,Luzerne,2020,R,D,0.1077,0.8923,2,Urban & metro core,D,2.8603,True,True,True,False,False,3,1,"confident miss: predicted D with p(R) = 0.11, actual R; voted R unlike most of its cluster (Urban & metro core, majority D)"
+42081,Lycoming,2020,R,R,0.8084,0.1916,0,Rural & small-town,R,2.128,False,False,False,False,False,0,0,
+42083,Mckean,2020,R,R,0.9832,0.0168,0,Rural & small-town,R,1.9315,False,False,False,False,False,0,0,
+42085,Mercer,2020,R,R,0.7644,0.2356,0,Rural & small-town,R,1.6749,False,False,False,False,False,0,0,
+42087,Mifflin,2020,R,R,0.9754,0.0246,0,Rural & small-town,R,1.7797,False,False,False,False,False,0,0,
+42089,Monroe,2020,D,D,0.2897,0.2897,2,Urban & metro core,D,3.6315,False,False,False,False,True,1,1,DBSCAN noise point
+42091,Montgomery,2020,D,D,0.0128,0.0128,1,Suburban & exurban,R,3.8779,False,False,True,False,False,1,1,"voted D unlike most of its cluster (Suburban & exurban, majority R)"
+42093,Montour,2020,R,R,0.8054,0.1946,1,Suburban & exurban,R,2.8249,False,False,False,False,False,0,0,
+42095,Northampton,2020,D,D,0.1854,0.1854,1,Suburban & exurban,R,2.1879,False,False,True,False,False,1,1,"voted D unlike most of its cluster (Suburban & exurban, majority R)"
+42097,Northumberland,2020,R,R,0.9711,0.0289,0,Rural & small-town,R,1.4129,False,False,False,False,False,0,0,
+42099,Perry,2020,R,R,0.9956,0.0044,1,Suburban & exurban,R,3.0266,False,False,False,False,False,0,0,
+42101,Philadelphia,2020,D,D,0.0,0.0,2,Urban & metro core,D,7.6714,False,False,False,True,True,2,1,unusual profile: top 5% distance from its cluster centre; DBSCAN noise point
+42103,Pike,2020,R,R,0.8756,0.1244,1,Suburban & exurban,R,3.934,False,False,False,False,False,0,0,
+42105,Potter,2020,R,R,0.9997,0.0003,0,Rural & small-town,R,2.7492,False,False,False,False,False,0,0,
+42107,Schuylkill,2020,R,R,0.9916,0.0084,0,Rural & small-town,R,1.4589,False,False,False,False,False,0,0,
+42109,Snyder,2020,R,R,0.992,0.008,0,Rural & small-town,R,3.0198,False,False,False,False,False,0,0,
+42111,Somerset,2020,R,R,0.9993,0.0007,0,Rural & small-town,R,0.9719,False,False,False,False,False,0,0,
+42113,Sullivan,2020,R,R,1.0,0.0,0,Rural & small-town,R,4.4177,False,False,False,True,False,1,1,unusual profile: top 5% distance from its cluster centre
+42115,Susquehanna,2020,R,R,0.9992,0.0008,0,Rural & small-town,R,2.1881,False,False,False,False,False,0,0,
+42117,Tioga,2020,R,R,0.9993,0.0007,0,Rural & small-town,R,1.4721,False,False,False,False,False,0,0,
+42119,Union,2020,R,R,0.9138,0.0862,1,Suburban & exurban,R,2.9199,False,False,False,False,False,0,0,
+42121,Venango,2020,R,R,0.9557,0.0443,0,Rural & small-town,R,1.3582,False,False,False,False,False,0,0,
+42123,Warren,2020,R,R,0.9712,0.0288,0,Rural & small-town,R,1.7957,False,False,False,False,False,0,0,
+42125,Washington,2020,R,R,0.97,0.03,1,Suburban & exurban,R,2.2078,False,False,False,False,False,0,0,
+42127,Wayne,2020,R,R,0.9812,0.0188,0,Rural & small-town,R,2.838,False,False,False,False,False,0,0,
+42129,Westmoreland,2020,R,R,0.8564,0.1436,1,Suburban & exurban,R,2.8711,False,False,False,False,False,0,0,
+42131,Wyoming,2020,R,R,0.9913,0.0087,0,Rural & small-town,R,1.5996,False,False,False,False,False,0,0,
+42133,York,2020,R,R,0.6011,0.3989,1,Suburban & exurban,R,1.0984,False,False,False,False,False,0,0,
+42001,Adams,2024,R,R,0.9869,0.0131,1,Suburban & exurban,R,1.9897,False,False,False,False,False,0,0,
+42003,Allegheny,2024,D,D,0.0768,0.0768,2,Urban & metro core,D,2.5269,False,False,False,False,False,0,0,
+42005,Armstrong,2024,R,R,0.9955,0.0045,0,Rural & small-town,R,1.7077,False,False,False,False,False,0,0,
+42007,Beaver,2024,R,R,0.9046,0.0954,1,Suburban & exurban,R,2.7729,False,False,False,False,False,0,0,
+42009,Bedford,2024,R,R,0.9994,0.0006,0,Rural & small-town,R,1.0909,False,False,False,False,False,0,0,
+42011,Berks,2024,R,D,0.2612,0.7388,2,Urban & metro core,D,2.7577,False,False,True,False,False,1,1,"voted R unlike most of its cluster (Urban & metro core, majority D)"
+42013,Blair,2024,R,R,0.9402,0.0598,0,Rural & small-town,R,2.4023,False,False,False,False,False,0,0,
+42015,Bradford,2024,R,R,0.9981,0.0019,0,Rural & small-town,R,1.5261,False,False,False,False,False,0,0,
+42017,Bucks,2024,R,D,0.1902,0.8098,1,Suburban & exurban,R,2.7759,True,True,False,False,False,2,1,"confident miss: predicted D with p(R) = 0.19, actual R"
+42019,Butler,2024,R,R,0.8181,0.1819,1,Suburban & exurban,R,1.7507,False,False,False,False,False,0,0,
+42021,Cambria,2024,R,R,0.9786,0.0214,0,Rural & small-town,R,2.4244,False,False,False,False,False,0,0,
+42023,Cameron,2024,R,R,0.9968,0.0032,0,Rural & small-town,R,5.5078,False,False,False,True,True,2,1,unusual profile: top 5% distance from its cluster centre; DBSCAN noise point
+42025,Carbon,2024,R,R,0.9714,0.0286,0,Rural & small-town,R,2.4663,False,False,False,False,False,0,0,
+42027,Centre,2024,D,D,0.1211,0.1211,2,Urban & metro core,D,4.0547,False,False,False,False,True,1,1,DBSCAN noise point
+42029,Chester,2024,D,D,0.2978,0.2978,1,Suburban & exurban,R,4.1907,False,False,True,False,False,1,1,"voted D unlike most of its cluster (Suburban & exurban, majority R)"
+42031,Clarion,2024,R,R,0.9923,0.0077,0,Rural & small-town,R,1.4354,False,False,False,False,False,0,0,
+42033,Clearfield,2024,R,R,0.9951,0.0049,0,Rural & small-town,R,0.9944,False,False,False,False,False,0,0,
+42035,Clinton,2024,R,R,0.9777,0.0223,0,Rural & small-town,R,1.4432,False,False,False,False,False,0,0,
+42037,Columbia,2024,R,R,0.9214,0.0786,0,Rural & small-town,R,2.3272,False,False,False,False,False,0,0,
+42039,Crawford,2024,R,R,0.9983,0.0017,0,Rural & small-town,R,1.2906,False,False,False,False,False,0,0,
+42041,Cumberland,2024,R,D,0.0435,0.9565,1,Suburban & exurban,R,1.2827,True,True,False,False,False,2,1,"confident miss: predicted D with p(R) = 0.04, actual R"
+42043,Dauphin,2024,D,D,0.0587,0.0587,2,Urban & metro core,D,0.5838,False,False,False,False,False,0,0,
+42045,Delaware,2024,D,D,0.0108,0.0108,2,Urban & metro core,D,2.8072,False,False,False,False,False,0,0,
+42047,Elk,2024,R,R,0.9999,0.0001,0,Rural & small-town,R,3.9463,False,False,False,False,False,0,0,
+42049,Erie,2024,R,R,0.5518,0.4482,2,Urban & metro core,D,3.2471,False,False,True,False,False,1,1,"voted R unlike most of its cluster (Urban & metro core, majority D)"
+42051,Fayette,2024,R,R,0.9956,0.0044,0,Rural & small-town,R,2.8571,False,False,False,False,False,0,0,
+42053,Forest,2024,R,R,0.999,0.001,0,Rural & small-town,R,4.6183,False,False,False,True,False,1,1,unusual profile: top 5% distance from its cluster centre
+42055,Franklin,2024,R,R,0.9597,0.0403,1,Suburban & exurban,R,1.951,False,False,False,False,False,0,0,
+42057,Fulton,2024,R,R,0.9992,0.0008,0,Rural & small-town,R,2.2263,False,False,False,False,False,0,0,
+42059,Greene,2024,R,R,0.9997,0.0003,0,Rural & small-town,R,2.5146,False,False,False,False,False,0,0,
+42061,Huntingdon,2024,R,R,0.9979,0.0021,0,Rural & small-town,R,1.1446,False,False,False,False,False,0,0,
+42063,Indiana,2024,R,R,0.9883,0.0117,0,Rural & small-town,R,2.2054,False,False,False,False,False,0,0,
+42065,Jefferson,2024,R,R,0.9977,0.0023,0,Rural & small-town,R,1.1232,False,False,False,False,False,0,0,
+42067,Juniata,2024,R,R,0.9996,0.0004,0,Rural & small-town,R,3.4344,False,False,False,False,False,0,0,
+42069,Lackawanna,2024,D,R,0.8149,0.8149,2,Urban & metro core,D,2.0775,True,True,False,False,False,2,1,"confident miss: predicted R with p(R) = 0.81, actual D"
+42071,Lancaster,2024,R,R,0.7986,0.2014,1,Suburban & exurban,R,1.9696,False,False,False,False,False,0,0,
+42073,Lawrence,2024,R,R,0.9719,0.0281,0,Rural & small-town,R,2.2839,False,False,False,False,False,0,0,
+42075,Lebanon,2024,R,R,0.9126,0.0874,1,Suburban & exurban,R,1.7469,False,False,False,False,False,0,0,
+42077,Lehigh,2024,D,D,0.082,0.082,2,Urban & metro core,D,3.0087,False,False,False,False,False,0,0,
+42079,Luzerne,2024,R,D,0.1437,0.8563,2,Urban & metro core,D,2.4167,True,True,True,False,False,3,1,"confident miss: predicted D with p(R) = 0.14, actual R; voted R unlike most of its cluster (Urban & metro core, majority D)"
+42081,Lycoming,2024,R,R,0.9497,0.0503,0,Rural & small-town,R,2.1423,False,False,False,False,False,0,0,
+42083,Mckean,2024,R,R,0.9836,0.0164,0,Rural & small-town,R,1.3707,False,False,False,False,False,0,0,
+42085,Mercer,2024,R,R,0.9521,0.0479,0,Rural & small-town,R,1.7175,False,False,False,False,False,0,0,
+42087,Mifflin,2024,R,R,0.9903,0.0097,0,Rural & small-town,R,2.1838,False,False,False,False,False,0,0,
+42089,Monroe,2024,R,R,0.6711,0.3289,2,Urban & metro core,D,3.5264,False,False,True,False,True,2,1,"voted R unlike most of its cluster (Urban & metro core, majority D); DBSCAN noise point"
+42091,Montgomery,2024,D,D,0.0238,0.0238,1,Suburban & exurban,R,4.0239,False,False,True,False,False,1,1,"voted D unlike most of its cluster (Suburban & exurban, majority R)"
+42093,Montour,2024,R,R,0.7713,0.2287,1,Suburban & exurban,R,2.7031,False,False,False,False,False,0,0,
+42095,Northampton,2024,R,D,0.2319,0.7681,1,Suburban & exurban,R,2.2995,False,False,False,False,False,0,0,
+42097,Northumberland,2024,R,R,0.9937,0.0063,0,Rural & small-town,R,1.1494,False,False,False,False,False,0,0,
+42099,Perry,2024,R,R,0.9988,0.0012,0,Rural & small-town,R,3.1638,False,False,False,False,False,0,0,
+42101,Philadelphia,2024,D,D,0.0,0.0,2,Urban & metro core,D,7.3989,False,False,False,True,True,2,1,unusual profile: top 5% distance from its cluster centre; DBSCAN noise point
+42103,Pike,2024,R,R,0.9857,0.0143,1,Suburban & exurban,R,4.0326,False,False,False,False,True,1,1,DBSCAN noise point
+42105,Potter,2024,R,R,0.9998,0.0002,0,Rural & small-town,R,3.2396,False,False,False,False,False,0,0,
+42107,Schuylkill,2024,R,R,0.9924,0.0076,0,Rural & small-town,R,2.085,False,False,False,False,False,0,0,
+42109,Snyder,2024,R,R,0.9977,0.0023,0,Rural & small-town,R,2.5947,False,False,False,False,False,0,0,
+42111,Somerset,2024,R,R,0.9997,0.0003,0,Rural & small-town,R,0.943,False,False,False,False,False,0,0,
+42113,Sullivan,2024,R,R,0.9998,0.0002,0,Rural & small-town,R,3.8987,False,False,False,False,False,0,0,
+42115,Susquehanna,2024,R,R,0.9996,0.0004,0,Rural & small-town,R,2.5329,False,False,False,False,False,0,0,
+42117,Tioga,2024,R,R,0.9995,0.0005,0,Rural & small-town,R,1.3828,False,False,False,False,False,0,0,
+42119,Union,2024,R,R,0.9848,0.0152,0,Rural & small-town,R,3.2149,False,False,False,False,False,0,0,
+42121,Venango,2024,R,R,0.987,0.013,0,Rural & small-town,R,1.6269,False,False,False,False,False,0,0,
+42123,Warren,2024,R,R,0.991,0.009,0,Rural & small-town,R,2.2386,False,False,False,False,False,0,0,
+42125,Washington,2024,R,R,0.9747,0.0253,1,Suburban & exurban,R,1.9939,False,False,False,False,False,0,0,
+42127,Wayne,2024,R,R,0.9884,0.0116,0,Rural & small-town,R,2.4368,False,False,False,False,False,0,0,
+42129,Westmoreland,2024,R,R,0.9296,0.0704,1,Suburban & exurban,R,2.6567,False,False,False,False,False,0,0,
+42131,Wyoming,2024,R,R,0.9947,0.0053,0,Rural & small-town,R,1.1764,False,False,False,False,False,0,0,
+42133,York,2024,R,R,0.7485,0.2515,1,Suburban & exurban,R,0.9898,False,False,False,False,False,0,0,
