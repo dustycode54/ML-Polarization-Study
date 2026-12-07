@@ -1,0 +1,336 @@
+fips,county,year,kmeans,hierarchical,hierarchical_name,dbscan,dbscan_noise
+42001,Adams,2008,1,1,Suburban & exurban,0,0
+42003,Allegheny,2008,2,2,Urban & metro core,0,0
+42005,Armstrong,2008,0,0,Rural & small-town,0,0
+42007,Beaver,2008,0,1,Suburban & exurban,0,0
+42009,Bedford,2008,0,0,Rural & small-town,0,0
+42011,Berks,2008,2,2,Urban & metro core,0,0
+42013,Blair,2008,0,0,Rural & small-town,0,0
+42015,Bradford,2008,0,0,Rural & small-town,0,0
+42017,Bucks,2008,1,1,Suburban & exurban,0,0
+42019,Butler,2008,1,1,Suburban & exurban,0,0
+42021,Cambria,2008,0,0,Rural & small-town,0,0
+42023,Cameron,2008,0,0,Rural & small-town,-1,1
+42025,Carbon,2008,0,0,Rural & small-town,0,0
+42027,Centre,2008,2,2,Urban & metro core,-1,1
+42029,Chester,2008,1,1,Suburban & exurban,0,0
+42031,Clarion,2008,0,0,Rural & small-town,0,0
+42033,Clearfield,2008,0,0,Rural & small-town,0,0
+42035,Clinton,2008,0,0,Rural & small-town,0,0
+42037,Columbia,2008,0,0,Rural & small-town,0,0
+42039,Crawford,2008,0,0,Rural & small-town,0,0
+42041,Cumberland,2008,1,1,Suburban & exurban,0,0
+42043,Dauphin,2008,2,2,Urban & metro core,0,0
+42045,Delaware,2008,2,2,Urban & metro core,0,0
+42047,Elk,2008,0,0,Rural & small-town,0,0
+42049,Erie,2008,2,2,Urban & metro core,0,0
+42051,Fayette,2008,0,0,Rural & small-town,0,0
+42053,Forest,2008,0,0,Rural & small-town,-1,1
+42055,Franklin,2008,1,1,Suburban & exurban,0,0
+42057,Fulton,2008,0,0,Rural & small-town,0,0
+42059,Greene,2008,0,0,Rural & small-town,0,0
+42061,Huntingdon,2008,0,0,Rural & small-town,0,0
+42063,Indiana,2008,0,0,Rural & small-town,0,0
+42065,Jefferson,2008,0,0,Rural & small-town,0,0
+42067,Juniata,2008,0,0,Rural & small-town,0,0
+42069,Lackawanna,2008,1,2,Urban & metro core,0,0
+42071,Lancaster,2008,1,1,Suburban & exurban,0,0
+42073,Lawrence,2008,0,0,Rural & small-town,0,0
+42075,Lebanon,2008,1,1,Suburban & exurban,0,0
+42077,Lehigh,2008,2,2,Urban & metro core,0,0
+42079,Luzerne,2008,1,1,Suburban & exurban,0,0
+42081,Lycoming,2008,0,0,Rural & small-town,0,0
+42083,Mckean,2008,0,0,Rural & small-town,0,0
+42085,Mercer,2008,0,0,Rural & small-town,0,0
+42087,Mifflin,2008,0,0,Rural & small-town,0,0
+42089,Monroe,2008,2,1,Suburban & exurban,0,0
+42091,Montgomery,2008,1,1,Suburban & exurban,0,0
+42093,Montour,2008,1,1,Suburban & exurban,0,0
+42095,Northampton,2008,1,1,Suburban & exurban,0,0
+42097,Northumberland,2008,0,0,Rural & small-town,0,0
+42099,Perry,2008,0,1,Suburban & exurban,0,0
+42101,Philadelphia,2008,2,2,Urban & metro core,-1,1
+42103,Pike,2008,1,1,Suburban & exurban,-1,1
+42105,Potter,2008,0,0,Rural & small-town,0,0
+42107,Schuylkill,2008,0,0,Rural & small-town,0,0
+42109,Snyder,2008,0,0,Rural & small-town,0,0
+42111,Somerset,2008,0,0,Rural & small-town,0,0
+42113,Sullivan,2008,0,0,Rural & small-town,0,0
+42115,Susquehanna,2008,0,0,Rural & small-town,0,0
+42117,Tioga,2008,0,0,Rural & small-town,0,0
+42119,Union,2008,1,0,Rural & small-town,0,0
+42121,Venango,2008,0,0,Rural & small-town,0,0
+42123,Warren,2008,0,0,Rural & small-town,0,0
+42125,Washington,2008,1,1,Suburban & exurban,0,0
+42127,Wayne,2008,0,0,Rural & small-town,0,0
+42129,Westmoreland,2008,1,1,Suburban & exurban,0,0
+42131,Wyoming,2008,0,0,Rural & small-town,0,0
+42133,York,2008,1,1,Suburban & exurban,0,0
+42001,Adams,2012,1,1,Suburban & exurban,0,0
+42003,Allegheny,2012,2,2,Urban & metro core,0,0
+42005,Armstrong,2012,0,0,Rural & small-town,0,0
+42007,Beaver,2012,0,1,Suburban & exurban,0,0
+42009,Bedford,2012,0,0,Rural & small-town,0,0
+42011,Berks,2012,2,2,Urban & metro core,0,0
+42013,Blair,2012,0,0,Rural & small-town,0,0
+42015,Bradford,2012,0,0,Rural & small-town,0,0
+42017,Bucks,2012,1,1,Suburban & exurban,0,0
+42019,Butler,2012,1,1,Suburban & exurban,0,0
+42021,Cambria,2012,0,0,Rural & small-town,0,0
+42023,Cameron,2012,0,0,Rural & small-town,0,0
+42025,Carbon,2012,0,0,Rural & small-town,0,0
+42027,Centre,2012,2,2,Urban & metro core,-1,1
+42029,Chester,2012,1,1,Suburban & exurban,0,0
+42031,Clarion,2012,0,0,Rural & small-town,0,0
+42033,Clearfield,2012,0,0,Rural & small-town,0,0
+42035,Clinton,2012,0,0,Rural & small-town,0,0
+42037,Columbia,2012,0,0,Rural & small-town,0,0
+42039,Crawford,2012,0,0,Rural & small-town,0,0
+42041,Cumberland,2012,1,1,Suburban & exurban,0,0
+42043,Dauphin,2012,2,2,Urban & metro core,0,0
+42045,Delaware,2012,2,2,Urban & metro core,0,0
+42047,Elk,2012,0,0,Rural & small-town,0,0
+42049,Erie,2012,2,2,Urban & metro core,0,0
+42051,Fayette,2012,0,0,Rural & small-town,0,0
+42053,Forest,2012,0,0,Rural & small-town,-1,1
+42055,Franklin,2012,1,1,Suburban & exurban,0,0
+42057,Fulton,2012,0,0,Rural & small-town,0,0
+42059,Greene,2012,0,0,Rural & small-town,0,0
+42061,Huntingdon,2012,0,0,Rural & small-town,0,0
+42063,Indiana,2012,0,0,Rural & small-town,0,0
+42065,Jefferson,2012,0,0,Rural & small-town,0,0
+42067,Juniata,2012,0,0,Rural & small-town,0,0
+42069,Lackawanna,2012,1,2,Urban & metro core,0,0
+42071,Lancaster,2012,1,1,Suburban & exurban,0,0
+42073,Lawrence,2012,0,0,Rural & small-town,0,0
+42075,Lebanon,2012,1,1,Suburban & exurban,0,0
+42077,Lehigh,2012,2,2,Urban & metro core,0,0
+42079,Luzerne,2012,2,2,Urban & metro core,0,0
+42081,Lycoming,2012,0,0,Rural & small-town,0,0
+42083,Mckean,2012,0,0,Rural & small-town,0,0
+42085,Mercer,2012,0,0,Rural & small-town,0,0
+42087,Mifflin,2012,0,0,Rural & small-town,0,0
+42089,Monroe,2012,2,1,Suburban & exurban,-1,1
+42091,Montgomery,2012,1,1,Suburban & exurban,0,0
+42093,Montour,2012,1,1,Suburban & exurban,0,0
+42095,Northampton,2012,1,1,Suburban & exurban,0,0
+42097,Northumberland,2012,0,0,Rural & small-town,0,0
+42099,Perry,2012,0,1,Suburban & exurban,0,0
+42101,Philadelphia,2012,2,2,Urban & metro core,-1,1
+42103,Pike,2012,1,1,Suburban & exurban,0,0
+42105,Potter,2012,0,0,Rural & small-town,0,0
+42107,Schuylkill,2012,0,0,Rural & small-town,0,0
+42109,Snyder,2012,0,0,Rural & small-town,0,0
+42111,Somerset,2012,0,0,Rural & small-town,0,0
+42113,Sullivan,2012,0,0,Rural & small-town,0,0
+42115,Susquehanna,2012,0,0,Rural & small-town,0,0
+42117,Tioga,2012,0,0,Rural & small-town,0,0
+42119,Union,2012,1,1,Suburban & exurban,0,0
+42121,Venango,2012,0,0,Rural & small-town,0,0
+42123,Warren,2012,0,0,Rural & small-town,0,0
+42125,Washington,2012,1,1,Suburban & exurban,0,0
+42127,Wayne,2012,0,0,Rural & small-town,0,0
+42129,Westmoreland,2012,1,1,Suburban & exurban,0,0
+42131,Wyoming,2012,0,0,Rural & small-town,0,0
+42133,York,2012,1,1,Suburban & exurban,0,0
+42001,Adams,2016,1,1,Suburban & exurban,0,0
+42003,Allegheny,2016,2,2,Urban & metro core,0,0
+42005,Armstrong,2016,0,0,Rural & small-town,0,0
+42007,Beaver,2016,1,1,Suburban & exurban,0,0
+42009,Bedford,2016,0,0,Rural & small-town,0,0
+42011,Berks,2016,2,2,Urban & metro core,0,0
+42013,Blair,2016,0,0,Rural & small-town,0,0
+42015,Bradford,2016,0,0,Rural & small-town,0,0
+42017,Bucks,2016,1,1,Suburban & exurban,0,0
+42019,Butler,2016,1,1,Suburban & exurban,0,0
+42021,Cambria,2016,0,0,Rural & small-town,0,0
+42023,Cameron,2016,0,0,Rural & small-town,-1,1
+42025,Carbon,2016,0,0,Rural & small-town,0,0
+42027,Centre,2016,2,2,Urban & metro core,-1,1
+42029,Chester,2016,1,1,Suburban & exurban,0,0
+42031,Clarion,2016,0,0,Rural & small-town,0,0
+42033,Clearfield,2016,0,0,Rural & small-town,0,0
+42035,Clinton,2016,0,0,Rural & small-town,0,0
+42037,Columbia,2016,0,0,Rural & small-town,0,0
+42039,Crawford,2016,0,0,Rural & small-town,0,0
+42041,Cumberland,2016,1,1,Suburban & exurban,0,0
+42043,Dauphin,2016,2,2,Urban & metro core,0,0
+42045,Delaware,2016,2,2,Urban & metro core,0,0
+42047,Elk,2016,0,0,Rural & small-town,0,0
+42049,Erie,2016,2,2,Urban & metro core,0,0
+42051,Fayette,2016,0,0,Rural & small-town,0,0
+42053,Forest,2016,0,0,Rural & small-town,-1,1
+42055,Franklin,2016,1,1,Suburban & exurban,0,0
+42057,Fulton,2016,0,0,Rural & small-town,0,0
+42059,Greene,2016,0,0,Rural & small-town,0,0
+42061,Huntingdon,2016,0,0,Rural & small-town,0,0
+42063,Indiana,2016,0,0,Rural & small-town,0,0
+42065,Jefferson,2016,0,0,Rural & small-town,0,0
+42067,Juniata,2016,0,0,Rural & small-town,0,0
+42069,Lackawanna,2016,2,2,Urban & metro core,0,0
+42071,Lancaster,2016,1,1,Suburban & exurban,0,0
+42073,Lawrence,2016,0,0,Rural & small-town,0,0
+42075,Lebanon,2016,1,1,Suburban & exurban,0,0
+42077,Lehigh,2016,2,2,Urban & metro core,0,0
+42079,Luzerne,2016,2,2,Urban & metro core,0,0
+42081,Lycoming,2016,0,0,Rural & small-town,0,0
+42083,Mckean,2016,0,0,Rural & small-town,0,0
+42085,Mercer,2016,0,0,Rural & small-town,0,0
+42087,Mifflin,2016,0,0,Rural & small-town,0,0
+42089,Monroe,2016,2,1,Suburban & exurban,0,0
+42091,Montgomery,2016,1,1,Suburban & exurban,0,0
+42093,Montour,2016,1,1,Suburban & exurban,0,0
+42095,Northampton,2016,1,1,Suburban & exurban,0,0
+42097,Northumberland,2016,0,0,Rural & small-town,0,0
+42099,Perry,2016,1,1,Suburban & exurban,0,0
+42101,Philadelphia,2016,2,2,Urban & metro core,-1,1
+42103,Pike,2016,1,1,Suburban & exurban,0,0
+42105,Potter,2016,0,0,Rural & small-town,0,0
+42107,Schuylkill,2016,0,0,Rural & small-town,0,0
+42109,Snyder,2016,0,0,Rural & small-town,0,0
+42111,Somerset,2016,0,0,Rural & small-town,0,0
+42113,Sullivan,2016,0,0,Rural & small-town,0,0
+42115,Susquehanna,2016,0,0,Rural & small-town,0,0
+42117,Tioga,2016,0,0,Rural & small-town,0,0
+42119,Union,2016,1,1,Suburban & exurban,0,0
+42121,Venango,2016,0,0,Rural & small-town,0,0
+42123,Warren,2016,0,0,Rural & small-town,0,0
+42125,Washington,2016,1,1,Suburban & exurban,0,0
+42127,Wayne,2016,0,0,Rural & small-town,0,0
+42129,Westmoreland,2016,1,1,Suburban & exurban,0,0
+42131,Wyoming,2016,0,0,Rural & small-town,0,0
+42133,York,2016,1,1,Suburban & exurban,0,0
+42001,Adams,2020,1,1,Suburban & exurban,0,0
+42003,Allegheny,2020,2,2,Urban & metro core,0,0
+42005,Armstrong,2020,0,0,Rural & small-town,0,0
+42007,Beaver,2020,0,1,Suburban & exurban,0,0
+42009,Bedford,2020,0,0,Rural & small-town,0,0
+42011,Berks,2020,2,2,Urban & metro core,0,0
+42013,Blair,2020,0,0,Rural & small-town,0,0
+42015,Bradford,2020,0,0,Rural & small-town,0,0
+42017,Bucks,2020,1,1,Suburban & exurban,0,0
+42019,Butler,2020,1,1,Suburban & exurban,0,0
+42021,Cambria,2020,0,0,Rural & small-town,0,0
+42023,Cameron,2020,0,0,Rural & small-town,-1,1
+42025,Carbon,2020,0,0,Rural & small-town,0,0
+42027,Centre,2020,2,2,Urban & metro core,0,0
+42029,Chester,2020,1,1,Suburban & exurban,0,0
+42031,Clarion,2020,0,0,Rural & small-town,0,0
+42033,Clearfield,2020,0,0,Rural & small-town,0,0
+42035,Clinton,2020,0,0,Rural & small-town,0,0
+42037,Columbia,2020,0,0,Rural & small-town,0,0
+42039,Crawford,2020,0,0,Rural & small-town,0,0
+42041,Cumberland,2020,1,1,Suburban & exurban,0,0
+42043,Dauphin,2020,2,2,Urban & metro core,0,0
+42045,Delaware,2020,2,2,Urban & metro core,0,0
+42047,Elk,2020,0,0,Rural & small-town,0,0
+42049,Erie,2020,2,2,Urban & metro core,0,0
+42051,Fayette,2020,0,0,Rural & small-town,0,0
+42053,Forest,2020,0,0,Rural & small-town,-1,1
+42055,Franklin,2020,1,1,Suburban & exurban,0,0
+42057,Fulton,2020,0,0,Rural & small-town,0,0
+42059,Greene,2020,0,0,Rural & small-town,0,0
+42061,Huntingdon,2020,0,0,Rural & small-town,0,0
+42063,Indiana,2020,0,0,Rural & small-town,0,0
+42065,Jefferson,2020,0,0,Rural & small-town,0,0
+42067,Juniata,2020,0,0,Rural & small-town,0,0
+42069,Lackawanna,2020,2,2,Urban & metro core,0,0
+42071,Lancaster,2020,1,1,Suburban & exurban,0,0
+42073,Lawrence,2020,0,0,Rural & small-town,0,0
+42075,Lebanon,2020,1,1,Suburban & exurban,0,0
+42077,Lehigh,2020,2,2,Urban & metro core,0,0
+42079,Luzerne,2020,2,2,Urban & metro core,0,0
+42081,Lycoming,2020,0,0,Rural & small-town,0,0
+42083,Mckean,2020,0,0,Rural & small-town,0,0
+42085,Mercer,2020,0,0,Rural & small-town,0,0
+42087,Mifflin,2020,0,0,Rural & small-town,0,0
+42089,Monroe,2020,2,1,Suburban & exurban,-1,1
+42091,Montgomery,2020,1,1,Suburban & exurban,0,0
+42093,Montour,2020,1,1,Suburban & exurban,0,0
+42095,Northampton,2020,1,1,Suburban & exurban,0,0
+42097,Northumberland,2020,0,0,Rural & small-town,0,0
+42099,Perry,2020,1,1,Suburban & exurban,0,0
+42101,Philadelphia,2020,2,2,Urban & metro core,-1,1
+42103,Pike,2020,1,1,Suburban & exurban,0,0
+42105,Potter,2020,0,0,Rural & small-town,0,0
+42107,Schuylkill,2020,0,0,Rural & small-town,0,0
+42109,Snyder,2020,0,0,Rural & small-town,0,0
+42111,Somerset,2020,0,0,Rural & small-town,0,0
+42113,Sullivan,2020,0,0,Rural & small-town,0,0
+42115,Susquehanna,2020,0,0,Rural & small-town,0,0
+42117,Tioga,2020,0,0,Rural & small-town,0,0
+42119,Union,2020,1,1,Suburban & exurban,0,0
+42121,Venango,2020,0,0,Rural & small-town,0,0
+42123,Warren,2020,0,0,Rural & small-town,0,0
+42125,Washington,2020,1,1,Suburban & exurban,0,0
+42127,Wayne,2020,0,0,Rural & small-town,0,0
+42129,Westmoreland,2020,1,1,Suburban & exurban,0,0
+42131,Wyoming,2020,0,0,Rural & small-town,0,0
+42133,York,2020,1,1,Suburban & exurban,0,0
+42001,Adams,2024,1,1,Suburban & exurban,0,0
+42003,Allegheny,2024,2,2,Urban & metro core,0,0
+42005,Armstrong,2024,0,0,Rural & small-town,0,0
+42007,Beaver,2024,1,1,Suburban & exurban,0,0
+42009,Bedford,2024,0,0,Rural & small-town,0,0
+42011,Berks,2024,2,2,Urban & metro core,0,0
+42013,Blair,2024,0,0,Rural & small-town,0,0
+42015,Bradford,2024,0,0,Rural & small-town,0,0
+42017,Bucks,2024,1,1,Suburban & exurban,0,0
+42019,Butler,2024,1,1,Suburban & exurban,0,0
+42021,Cambria,2024,0,0,Rural & small-town,0,0
+42023,Cameron,2024,0,0,Rural & small-town,-1,1
+42025,Carbon,2024,0,0,Rural & small-town,0,0
+42027,Centre,2024,2,2,Urban & metro core,-1,1
+42029,Chester,2024,1,1,Suburban & exurban,0,0
+42031,Clarion,2024,0,0,Rural & small-town,0,0
+42033,Clearfield,2024,0,0,Rural & small-town,0,0
+42035,Clinton,2024,0,0,Rural & small-town,0,0
+42037,Columbia,2024,0,0,Rural & small-town,0,0
+42039,Crawford,2024,0,0,Rural & small-town,0,0
+42041,Cumberland,2024,1,1,Suburban & exurban,0,0
+42043,Dauphin,2024,2,2,Urban & metro core,0,0
+42045,Delaware,2024,2,2,Urban & metro core,0,0
+42047,Elk,2024,0,0,Rural & small-town,0,0
+42049,Erie,2024,2,2,Urban & metro core,0,0
+42051,Fayette,2024,0,0,Rural & small-town,0,0
+42053,Forest,2024,0,0,Rural & small-town,0,0
+42055,Franklin,2024,1,1,Suburban & exurban,0,0
+42057,Fulton,2024,0,0,Rural & small-town,0,0
+42059,Greene,2024,0,0,Rural & small-town,0,0
+42061,Huntingdon,2024,0,0,Rural & small-town,0,0
+42063,Indiana,2024,0,0,Rural & small-town,0,0
+42065,Jefferson,2024,0,0,Rural & small-town,0,0
+42067,Juniata,2024,0,0,Rural & small-town,0,0
+42069,Lackawanna,2024,2,2,Urban & metro core,0,0
+42071,Lancaster,2024,1,1,Suburban & exurban,0,0
+42073,Lawrence,2024,0,0,Rural & small-town,0,0
+42075,Lebanon,2024,1,1,Suburban & exurban,0,0
+42077,Lehigh,2024,2,2,Urban & metro core,0,0
+42079,Luzerne,2024,2,2,Urban & metro core,0,0
+42081,Lycoming,2024,0,0,Rural & small-town,0,0
+42083,Mckean,2024,0,0,Rural & small-town,0,0
+42085,Mercer,2024,0,0,Rural & small-town,0,0
+42087,Mifflin,2024,0,0,Rural & small-town,0,0
+42089,Monroe,2024,2,1,Suburban & exurban,-1,1
+42091,Montgomery,2024,1,1,Suburban & exurban,0,0
+42093,Montour,2024,1,1,Suburban & exurban,0,0
+42095,Northampton,2024,1,1,Suburban & exurban,0,0
+42097,Northumberland,2024,0,0,Rural & small-town,0,0
+42099,Perry,2024,0,1,Suburban & exurban,0,0
+42101,Philadelphia,2024,2,2,Urban & metro core,-1,1
+42103,Pike,2024,1,1,Suburban & exurban,-1,1
+42105,Potter,2024,0,0,Rural & small-town,0,0
+42107,Schuylkill,2024,0,0,Rural & small-town,0,0
+42109,Snyder,2024,0,0,Rural & small-town,0,0
+42111,Somerset,2024,0,0,Rural & small-town,0,0
+42113,Sullivan,2024,0,0,Rural & small-town,0,0
+42115,Susquehanna,2024,0,0,Rural & small-town,0,0
+42117,Tioga,2024,0,0,Rural & small-town,0,0
+42119,Union,2024,0,1,Suburban & exurban,0,0
+42121,Venango,2024,0,0,Rural & small-town,0,0
+42123,Warren,2024,0,0,Rural & small-town,0,0
+42125,Washington,2024,1,1,Suburban & exurban,0,0
+42127,Wayne,2024,0,0,Rural & small-town,0,0
+42129,Westmoreland,2024,1,1,Suburban & exurban,0,0
+42131,Wyoming,2024,0,0,Rural & small-town,0,0
+42133,York,2024,1,1,Suburban & exurban,0,0
