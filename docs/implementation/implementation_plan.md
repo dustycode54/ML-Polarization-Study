@@ -34,6 +34,7 @@ Agreeing on these file formats early lets all three members work in parallel. **
 | `outputs/shap_values.csv` | B | C | `fips`, `year`, one SHAP column per feature (`MODEL_FEATURES`). Explains `classifier.joblib` in its raw units (log-odds of R for LR); `metrics.json["shap"]` has the units and `base_value` |
 | `outputs/metrics.json` | B | C | Per model (`models.<name>`): `best_params`, `grid_cv` / `nested_cv` mean ± std of every `SCORING` metric, `seed_robustness`, `temporal_holdout`, pooled out-of-fold `oof` scores, `confusion_matrix_oof`, `curves_oof` (ROC and PR-for-D points). Top level: `final_model`, `final_model_rule`, `final_model_if_extra_eligible`, `headline_metric`, `shap`, `capacity` (Phase 6 train-vs-CV gaps and validation curves). Phase 6 adds `svm_linear`, `svm_rbf`, `mlp` to `models` |
 | `outputs/temporal/*.csv` | A | B, C | Margin shifts, flips and cluster migration per county |
+| `outputs/outliers/outlier_flags.csv` | B | C | One row per county-year: every Phase 9 flag (`confident_miss`, `high_residual`, `cluster_vote`, `far_centroid`, `dbscan_noise`), `residual`, `centroid_distance`, `n_flags`, `is_outlier`, `outlier_reason`. `persistent_outliers.csv` in the same folder: one row per persistent outlier with type, SHAP drivers and explanation |
 | `outputs/cluster_comparison/cluster_methods.csv` | A | B, C | One row per county-year: `fips`, `county`, `year`, `kmeans`, `hierarchical`, `hierarchical_name`, `dbscan` (−1 = noise), `dbscan_noise` (0/1). Method scores, ARI and crosstab in the same folder |
 
 Use `random_state=42` everywhere so results can be reproduced.
@@ -221,10 +222,17 @@ Target: `winner` (binary). Main training set: all 5 years stacked, grouped CV by
 
 ## Phase 9 — Outlier Analysis  *(B, with input from A's Phase 8)*
 
-- [ ] **9.1** **Model-based:** flag county-years where the model was confident (`p_rep` > 0.8 or < 0.2) but wrong, plus the top residuals by |actual − predicted probability|.
-- [ ] **9.2** **Cluster-based:** flag counties whose vote differs from the majority of their K-means cluster, counties in the top ~5% of distance to their centroid, and DBSCAN noise points.
-- [ ] **9.3** Merge the flags into `is_outlier` and `outlier_reason` in `county_results.csv`.
-- [ ] **9.4** For each persistent outlier, look at its SHAP explanation and write a 2–3 sentence qualitative explanation (e.g. university, union history, commuter suburb). This becomes a table in report §6.
+- [x] **9.1** **Model-based:** flag county-years where the model was confident (`p_rep` > 0.8 or < 0.2) but wrong, plus the top residuals by |actual − predicted probability|.
+  - `src/analysis/outliers.py`, on the **out-of-fold** `p_rep` from Phase 5. `confident_miss`: 14 county-years (9 counties). `high_residual` (top 5%): 17; it adds three near-misses (Luzerne 2016, Northampton 2016, Berks 2020).
+- [x] **9.2** **Cluster-based:** flag counties whose vote differs from the majority of their K-means cluster, counties in the top ~5% of distance to their centroid, and DBSCAN noise points.
+  - `cluster_vote` uses the cluster majority *in that election* (Urban & metro core D every year, the other two R): 32 county-years, mostly the D collar suburbs. `far_centroid` (top 5%, PC space, all years pooled): 17. `dbscan_noise` from Phase 8: 22.
+  - The model and cluster signals pick out different counties: they coincide in only 8 county-years, and the profile signals (distance, noise) never coincide with a model miss.
+- [x] **9.3** Merge the flags into `is_outlier` and `outlier_reason` in `county_results.csv`.
+  - `is_outlier` = any signal (0/1); `outlier_reason` lists them in plain words for the app. **66 of 335** county-years, 19 counties. Every flag, the residual and the centroid distance are in `outputs/outliers/outlier_flags.csv`.
+- [x] **9.4** For each persistent outlier, look at its SHAP explanation and write a 2–3 sentence qualitative explanation (e.g. university, union history, commuter suburb). This becomes a table in report §6.
+  - Persistent = flagged in ≥ 3 of 5 elections: **13 counties**, each assigned a type. **Model miss** (vote differs from what demographics predict): Cumberland, Luzerne, Berks. **Cluster misfit** (predicted correctly, but votes unlike its K-means type): Bucks, Chester, Montgomery, Northampton, Lackawanna. **Extreme profile** (unusual county, predicted correctly): Philadelphia, Cameron, Forest, Centre, Monroe.
+  - Mean SHAP drivers and the explanations (`EXPLANATIONS` in `outliers.py`) → `outputs/outliers/persistent_outliers.csv`; figures `outlier_pca.png`, `outlier_shap.png`. Write-up and report table: [notebooks/07_outliers.ipynb](../../notebooks/07_outliers.ipynb).
+  - Main finding: the real misses are the 2016 realignment (counties whose vote moved right more than their demographics), which the features cannot see because they exclude partisan history. Cluster misfits show that the K-means types separate urbanicity, not education. Forest's 14% Black share comes from a state prison (a data-quality note). *The explanations use outside context and need B's review.*
 
 ---
 
