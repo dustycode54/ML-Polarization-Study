@@ -34,12 +34,15 @@ _Commands will be added as each pipeline stage is built:_
 python -m src.data.download_elections   # MIT election returns (needs DATAVERSE_* in .env)
 python -m src.data.download_acs         # Census ACS 5-year (needs CENSUS_API_KEY)
 python -m src.data.download_bls         # BLS county unemployment
-python -m src.data.download_geo         # land area + USDA rural-urban codes
+python -m src.data.download_geo         # land area, USDA rural-urban codes, PA county boundaries
 # 2. Merge sources + engineer features (Phase 2) -> data/processed/pa_county_year.csv + data_dictionary.md
 python -m src.data.build_dataset
 # 3. Feature selection (Phase 3): shared pipeline/CV in src/features/preprocess.py
 jupyter nbconvert --to notebook --execute --inplace notebooks/02_feature_selection.ipynb
-# 4. Train models              (Phase 5)
+# 4. PCA + K-means county types (Phase 4) -> models/cluster_pipeline.joblib, outputs/county_results.csv
+python -m src.analysis.cluster
+jupyter nbconvert --to notebook --execute --inplace notebooks/03_pca_clustering.ipynb   # figures + write-up
+# 5. Train models              (Phase 5)
 pytest                          # run tests
 streamlit run app/streamlit_app.py   # run the app locally (Phase 10)
 ```

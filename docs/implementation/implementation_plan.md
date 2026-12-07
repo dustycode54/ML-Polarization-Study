@@ -29,7 +29,7 @@ Agreeing on these file formats early lets all three members work in parallel. **
 | `data/processed/pa_county_year.csv` | A | B, C | One row per county per election year. Columns: `fips`, `county`, `year`, feature columns, `dem_votes`, `rep_votes`, `total_votes`, `margin` (R% − D%, two-party), `winner` (`R`/`D`), `abs_margin` |
 | `data/processed/data_dictionary.md` | A | All | Each column: name, description, source, ACS table/variable code, units, transform applied |
 | `models/classifier.joblib` | B | C | Fitted sklearn `Pipeline` (preprocessing + best classifier). `predict_proba` on a DataFrame with the feature columns |
-| `models/cluster_pipeline.joblib` | B | C | Fitted `Pipeline` (scaler → PCA → KMeans) |
+| `models/cluster_pipeline.joblib` | B | C | Fitted `Pipeline` (year aligner → scaler → PCA → KMeans). `predict(df)` → cluster id; `[:-1].transform(df)` → PC scores. Input: dataset rows with `year`, or feature-only rows (treated as 2024) |
 | `outputs/county_results.csv` | B | C | `fips`, `county`, `year`, `actual_winner`, `pred_winner`, `p_rep`, `cluster`, `cluster_name`, `pc1`, `pc2`, `is_outlier`, `outlier_reason` |
 | `outputs/shap_values.csv` | B | C | `fips`, `year`, one SHAP column per feature |
 | `outputs/metrics.json` | B | C | CV metrics per model (accuracy, precision, recall, F1, ROC-AUC, PR-AUC) |
@@ -127,16 +127,19 @@ Target elections: **2008, 2012, 2016, 2020, 2024**, which gives 67 counties × 5
 
 ## Phase 4 — Unsupervised: PCA & K-means  *(B)*
 
-- [ ] **4.1** `src/analysis/pca.py`: standardize → `PCA()` on all features.
+- [x] **4.1** `src/analysis/pca.py`: standardize → `PCA()` on all features.
   - **Scree plot** and **cumulative explained variance**. Choose `n_components` at about 80–90%.
   - **Loadings table / biplot**: interpret and name PC1 and PC2.
   - Scatter of PC1 vs PC2 colored by actual winner (report figure).
-- [ ] **4.2** Decide which year(s) to cluster. Recommended: cluster the **2024 rows** for the main "county types", then apply the same fitted pipeline to the other years (used in Phase 7).
-- [ ] **4.3** `src/analysis/cluster.py`: `Pipeline([scaler, PCA(n), KMeans(init="k-means++", n_init=50, random_state=42)])`.
+- [x] **4.2** Decide which year(s) to cluster. Recommended: cluster the **2024 rows** for the main "county types", then apply the same fitted pipeline to the other years (used in Phase 7).
+- [x] **4.3** `src/analysis/cluster.py`: `Pipeline([scaler, PCA(n), KMeans(init="k-means++", n_init=50, random_state=42)])`.
   - Run k = 2…10 and plot the **elbow (inertia)** and **average silhouette** curves. Choose k and justify it.
   - Write a **profile for each cluster** (feature means), give each cluster a name (e.g. "Urban core", "Collar suburb", "College town", "Rural", "Post-industrial"), and record its win rate and mean margin.
   - Map the clusters on a PA county map.
-- [ ] **4.4** Save `models/cluster_pipeline.joblib`, and write `cluster`, `cluster_name`, `pc1`, `pc2` into `outputs/county_results.csv`.
+  - *Result* ([notebooks/03_pca_clustering.ipynb](../../notebooks/03_pca_clustering.ipynb)): 5 PCs (86% of variance). PC1 = "Urbanicity" (52%), PC2 = "Economic distress" (16%). **k = 3**: it has the best silhouette after the trivial k = 2, and it is the largest k whose partition is identical across K-means seeds (k = 5 changes with the seed). The types are **Rural & small-town** (40 counties, all R), **Suburban & exurban** (16, pooled R+7) and **Urban & metro core** (11, pooled D+21).
+- [x] **4.4** Save `models/cluster_pipeline.joblib`, and write `cluster`, `cluster_name`, `pc1`, `pc2` into `outputs/county_results.csv`.
+  - `python -m src.analysis.cluster` writes both, plus `outputs/cluster_profiles.csv`. Later phases add their columns with `src.analysis.results.update_county_results`, which keeps the other columns.
+  - **Year alignment:** statewide levels drift a lot between elections (2020 unemployment is +8.5 SD on the 2024 scale). The pipeline therefore z-scores each feature within its year and rescales it to 2024 (`YearAligner`) before applying the 2024 clusters. A county's type in an earlier year is its position *relative to PA that year*. After alignment, only 5 counties change type across 2008–2024 (input for 7.3).
 
 ---
 
@@ -202,7 +205,7 @@ Target: `winner` (binary). Main training set: all 5 years stacked, grouped CV by
 C can start **10.1–10.2 during Phases 1–2** using a mock `county_results.csv`.
 
 - [ ] **10.1** `app/streamlit_app.py`, with multipage layout in `app/pages/`. Load the models with `@st.cache_resource` and the CSVs with `@st.cache_data`.
-- [ ] **10.2** **County map** (home page): Plotly choropleth using the Plotly county GeoJSON filtered to PA FIPS `42xxx`. A selector colors the map by actual winner / predicted winner / margin / cluster / outlier flag, with a year selector.
+- [ ] **10.2** **County map** (home page): Plotly choropleth using the Plotly county GeoJSON filtered to PA FIPS `42xxx` (already saved as `data/processed/pa_counties.geojson`, `id` = fips). A selector colors the map by actual winner / predicted winner / margin / cluster / outlier flag, with a year selector.
 - [ ] **10.3** **County profile:** a county dropdown → key features compared with the state median, actual vs predicted result, `p_rep`, cluster name, outlier flag and reason, and a SHAP bar chart for that county.
 - [ ] **10.4** **What-if predictor** (this is the **inference requirement**): start from a selected county's features, adjust sliders for the top 5–6 features, and show `classifier.predict_proba` updating live.
 - [ ] **10.5** **Cluster explorer:** PC1/PC2 scatter colored by cluster (hover shows the county name), the cluster profile table, and the K-means vs hierarchical vs DBSCAN comparison.
