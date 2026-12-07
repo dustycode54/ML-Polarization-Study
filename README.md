@@ -37,7 +37,9 @@ python -m src.data.download_bls         # BLS county unemployment
 python -m src.data.download_geo         # land area + USDA rural-urban codes
 # 2. Merge sources + engineer features (Phase 2) -> data/processed/pa_county_year.csv + data_dictionary.md
 python -m src.data.build_dataset
-# 3. Train models              (Phase 5)
+# 3. Feature selection (Phase 3): shared pipeline/CV in src/features/preprocess.py
+jupyter nbconvert --to notebook --execute --inplace notebooks/02_feature_selection.ipynb
+# 4. Train models              (Phase 5)
 pytest                          # run tests
 streamlit run app/streamlit_app.py   # run the app locally (Phase 10)
 ```
