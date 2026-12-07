@@ -42,7 +42,9 @@ jupyter nbconvert --to notebook --execute --inplace notebooks/02_feature_selecti
 # 4. PCA + K-means county types (Phase 4) -> models/cluster_pipeline.joblib, outputs/county_results.csv
 python -m src.analysis.cluster
 jupyter nbconvert --to notebook --execute --inplace notebooks/03_pca_clustering.ipynb   # figures + write-up
-# 5. Train models              (Phase 5)
+# 5. Classifiers (Phase 5, ~1-2 min) -> models/classifier.joblib, outputs/metrics.json, shap_values.csv, county_results.csv predictions
+python -m src.models.train
+jupyter nbconvert --to notebook --execute --inplace notebooks/04_classification.ipynb   # comparison + interpretation write-up
 pytest                          # run tests
 streamlit run app/streamlit_app.py   # run the app locally (Phase 10)
 ```
