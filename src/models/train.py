@@ -1,4 +1,4 @@
-"""Steps 5.1, 5.2, 5.4 and 5.6: tune the classifiers, compare them and save the final one.
+"""Steps 5.1, 5.2, 5.4, 5.6 and 6.1-6.3: tune the classifiers, compare them and save the final one.
 
 Target: ``winner`` (1 = R, 0 = D), all five election years stacked (335 rows).
 Every model is ``make_pipeline(estimator, MODEL_FEATURES)`` (shared imputer
@@ -21,13 +21,19 @@ and test.
   #D/#R, which down-weights the R majority). ``GradientBoostingClassifier``
   has no class weights; the ranking metrics (PR-AUC, ROC-AUC) do not depend
   on the 0.5 threshold, but its threshold metrics lean towards R.
+* **Extra models (Phase 6)**: a linear and an RBF support vector machine
+  and a small multilayer perceptron go through exactly the same grid
+  search, nested CV, seed check and holdout as the Phase 5 models
+  (``extra_candidates``). ``src.models.capacity`` adds the train-vs-CV
+  curves for the step 6.4 bias/variance discussion.
 * **Seed robustness**: with 67 counties a single fold split is noisy, so
   the tuned models are also scored under 10 different ``get_cv`` seeds
   (``evaluate.seed_robustness``). This checks the ranking; it is not used to
   pick the model.
 * **Temporal holdout (5.4)**: refit the tuned settings on 2008-2020 and
   score 2024, a whole election the model has never seen.
-* **Final model (5.6)**: ``choose_final``.
+* **Final model (5.6)**: ``choose_final``, among the Phase 5 models only.
+  The Phase 6 models are compared but not eligible (see ``choose_final``).
 
 ``python -m src.models.train`` runs everything and writes
 ``models/classifier.joblib``, ``outputs/metrics.json``, the ``pred_winner``
@@ -49,8 +55,11 @@ from sklearn.decomposition import PCA
 from sklearn.dummy import DummyClassifier
 from sklearn.ensemble import GradientBoostingClassifier, RandomForestClassifier, VotingClassifier
 from sklearn.linear_model import LogisticRegression
+from sklearn.calibration import CalibratedClassifierCV
 from sklearn.model_selection import GridSearchCV, cross_val_predict, cross_validate
+from sklearn.neural_network import MLPClassifier
 from sklearn.pipeline import Pipeline
+from sklearn.svm import SVC
 from sklearn.tree import DecisionTreeClassifier
 from xgboost import XGBClassifier
 
@@ -77,7 +86,12 @@ MODEL_LABELS = {
     "gboost": "Gradient boosting",
     "xgboost": "XGBoost",
     "voting": "Soft voting (LR + RF + GB)",
+    # Phase 6 extension models (least interpretable, so last in the tie-break).
+    "svm_linear": "SVM (linear kernel)",
+    "svm_rbf": "SVM (RBF kernel)",
+    "mlp": "MLP (neural network)",
 }
+EXTRA_MODELS = ("svm_linear", "svm_rbf", "mlp")
 BASELINE_LABELS = {
     "majority": "Baseline: always R",
     "pca_logreg": "Baseline: LR on 5 PCs",
@@ -145,6 +159,71 @@ def candidates(y: pd.Series) -> list[Candidate]:
     ]
 
 
+def _svm(kernel: str) -> CalibratedClassifierCV:
+    """Balanced SVC with Platt-scaled probabilities (step 6.1).
+
+    sklearn 1.9 deprecated ``SVC(probability=True)``; its replacement,
+    ``CalibratedClassifierCV(SVC(), ensemble=False)`` with the sigmoid
+    method, is the same Platt scaling: one SVC fit on all training rows,
+    and a sigmoid fit on out-of-fold decision values. The sigmoid's internal
+    5-fold split is not grouped by county, but a sigmoid is monotonic, so it
+    only changes the calibration of ``p_rep``, never the ranking that
+    PR-AUC and ROC-AUC measure. Grid parameters are ``model__estimator__*``.
+    """
+    return CalibratedClassifierCV(
+        SVC(kernel=kernel, class_weight="balanced", random_state=RANDOM_STATE),
+        method="sigmoid", ensemble=False)
+
+
+def _mlp(**kw) -> MLPClassifier:
+    """Small MLP with early stopping (step 6.2).
+
+    With about 270 training rows per fold, the default early stopping
+    (10% validation split, stop after 10 epochs without improvement) halts
+    after about 12 epochs, before the network has learned anything
+    (PR-AUC(D) about 0.28, near always-R). A 20% validation split and a
+    patience of 50 epochs let it train; it still stops long before
+    ``max_iter``. ``MLPClassifier`` has no ``class_weight``, so, like
+    gradient boosting, it is unweighted: the ranking metrics are
+    unaffected, but at the 0.5 threshold it leans towards R.
+    """
+    return MLPClassifier(early_stopping=True, validation_fraction=0.2, n_iter_no_change=50,
+                         max_iter=3000, random_state=RANDOM_STATE, **kw)
+
+
+def extra_candidates() -> list[Candidate]:
+    """Phase 6 models (steps 6.1-6.2). Same pipeline, CV and scoring as ``candidates``.
+
+    * Linear SVM: ``C`` only. Large ``C`` = narrow margin, fewer
+      training errors tolerated, more variance.
+    * RBF SVM: ``C`` x ``gamma``. Large ``gamma`` = each county's kernel
+      reaches only its nearest neighbours (wiggly boundary, overfits);
+      ``1 / n_features`` (about 0.07) is sklearn's "scale" default.
+    * MLP: one or two small hidden layers and an L2 ``alpha`` grid. Even
+      ``(16,)`` has 15 x 16 + 16 + 17 = 273 weights, more than the ~270
+      training rows per fold, so regularization and early stopping matter.
+    """
+    return [
+        Candidate("svm_linear", make_pipeline(_svm("linear"), MODEL_FEATURES), {
+            "model__estimator__C": [0.001, 0.01, 0.1, 1, 10],
+        }),
+        Candidate("svm_rbf", make_pipeline(_svm("rbf"), MODEL_FEATURES), {
+            "model__estimator__C": [0.1, 1, 10, 100],
+            "model__estimator__gamma": [0.01, 0.03, 0.1, 0.3],
+        }),
+        Candidate("mlp", make_pipeline(_mlp(), MODEL_FEATURES), {
+            "model__hidden_layer_sizes": [(16,), (32,), (32, 16)],
+            # alpha = 10 was in the first grid. It shrinks the weights so far
+            # that the network outputs a near-constant p_rep (0.55-0.97 for
+            # every county) whose ranking is worse than chance (PR-AUC(D)
+            # 0.11), yet it won the inner search in 2 of 5 outer folds by
+            # noise, dragging nested PR-AUC(D) to 0.60 ± 0.40. The capacity
+            # curve (src.models.capacity) still plots alpha up to 100.
+            "model__alpha": [0.001, 0.01, 0.1, 1],
+        }),
+    ]
+
+
 def baselines() -> list[Candidate]:
     """Step 5.2. Not tuned: they set the floor the real models must beat."""
     pca_lr = Pipeline([
@@ -195,7 +274,8 @@ def tune(c: Candidate, X, y, groups) -> tuple[Pipeline, dict, dict]:
     r = gs.cv_results_
     scores = {m: {"mean": float(r[f"mean_test_{m}"][i]), "std": float(r[f"std_test_{m}"][i])}
               for m in SCORING}
-    params = {k.removeprefix("model__"): _jsonable(v) for k, v in gs.best_params_.items()}
+    params = {k.removeprefix("model__").removeprefix("estimator__"): _jsonable(v)
+              for k, v in gs.best_params_.items()}
     return gs.best_estimator_, params, scores
 
 
@@ -226,20 +306,29 @@ def temporal_holdout(pipe: Pipeline, X, y, df) -> tuple[dict, np.ndarray]:
     return score_predictions(y[test], p), p
 
 
-def choose_final(summary: dict[str, dict], metric: str = REFIT) -> str:
+def choose_final(summary: dict[str, dict], metric: str = REFIT, include_extra: bool = False) -> str:
     """Step 5.6: the most interpretable model within one standard error of the best.
 
     ``summary[name]["nested_cv"][metric]`` holds the nested-CV mean and std
     over 5 outer folds. Models whose mean is within one standard error
     (std / sqrt(5)) of the best are treated as tied, and the first one in
-    ``MODEL_LABELS`` order (LR, tree, forest, boosting, ensemble) wins. This
-    is the "one-standard-error rule": with 67 counties, smaller differences
-    are noise.
+    ``MODEL_LABELS`` order (LR, tree, forest, boosting, ensemble, SVMs,
+    MLP) wins. This is the "one-standard-error rule": with 67 counties,
+    smaller differences are noise.
+
+    The Phase 6 models (``EXTRA_MODELS``) are left out unless
+    ``include_extra``. Phase 6 asks whether extra capacity helps; it should
+    not silently swap the model the app was built on. With them included,
+    the linear SVM's seed-42 nested score (0.862 ± 0.082) raises the
+    cut-off to 0.825, just above LR (0.818), and the rule would pick the
+    ensemble, even though over 10 fold seeds both SVMs rank below LR and
+    the ensemble. ``metrics.json`` records that counterfactual.
     """
-    scores = {n: summary[n]["nested_cv"][metric] for n in MODEL_LABELS if n in summary}
+    eligible = [n for n in MODEL_LABELS if include_extra or n not in EXTRA_MODELS]
+    scores = {n: summary[n]["nested_cv"][metric] for n in eligible if n in summary}
     best = max(scores, key=lambda n: scores[n]["mean"])
     se = scores[best]["std"] / np.sqrt(get_cv().get_n_splits())
-    tied = [n for n in MODEL_LABELS if n in scores and scores[n]["mean"] >= scores[best]["mean"] - se]
+    tied = [n for n in eligible if n in scores and scores[n]["mean"] >= scores[best]["mean"] - se]
     return tied[0]
 
 
@@ -249,6 +338,8 @@ def _ms(a) -> dict:
 
 
 def _jsonable(v):
+    if isinstance(v, tuple):  # MLP hidden_layer_sizes
+        return list(v)
     return v.item() if isinstance(v, np.generic) else v
 
 
@@ -258,7 +349,7 @@ def run(verbose: bool = True) -> dict:
     log = print if verbose else (lambda *a, **k: None)
 
     summary, tuned, oof, holdout_p = {}, {}, {}, {}
-    todo = candidates(y) + baselines()
+    todo = candidates(y) + extra_candidates() + baselines()
     i = 0
     while i < len(todo):
         c = todo[i]
@@ -300,14 +391,16 @@ def run(verbose: bool = True) -> dict:
     log(robust.sort_values("mean", ascending=False).round(3).to_string())
 
     final = choose_final(summary)
-    log(f"\nFinal model: {MODEL_LABELS[final]}")
+    final_with_extra = choose_final(summary, include_extra=True)
+    log(f"\nFinal model: {MODEL_LABELS[final]}"
+        f"  (with the Phase 6 models eligible: {MODEL_LABELS[final_with_extra]})")
     return {"X": X, "y": y, "groups": groups, "df": df, "summary": summary, "tuned": tuned,
-            "oof": oof, "holdout_p": holdout_p, "final": final}
+            "oof": oof, "holdout_p": holdout_p, "final": final, "final_with_extra": final_with_extra}
 
 
 def main() -> None:
     from src.analysis.results import update_county_results
-    from src.models import evaluate, interpret
+    from src.models import capacity, evaluate, interpret
 
     out = run()
     X, y, df, final = out["X"], out["y"], out["df"], out["final"]
@@ -334,6 +427,7 @@ def main() -> None:
     shap_meta = interpret.save_all(out)
     metrics = evaluate.build_metrics(out)
     metrics["shap"] = shap_meta
+    metrics["capacity"] = capacity.save_all(out)
     METRICS_FILE.write_text(json.dumps(metrics, indent=2))
     print(f"Wrote {METRICS_FILE}")
 

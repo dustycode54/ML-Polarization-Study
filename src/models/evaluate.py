@@ -120,6 +120,9 @@ def build_metrics(out: dict) -> dict:
         },
         "final_model": out["final"],
         "final_model_label": MODEL_LABELS[out["final"]],
+        "final_model_rule": ("most interpretable Phase 5 model within 1 SE of the best nested "
+                             "PR-AUC(D); Phase 6 models (SVM, MLP) are compared but not eligible"),
+        "final_model_if_extra_eligible": out.get("final_with_extra", out["final"]),
         "models": models,
     }
 
@@ -208,14 +211,14 @@ def save_figures(out: dict) -> None:
     y, oof, summary = out["y"], out["oof"], out["summary"]
     labels = {n: s["label"] for n, s in summary.items()}
 
-    fig, ax = plt.subplots(figsize=(8, 4.5))
+    fig, ax = plt.subplots(figsize=(8, 1.5 + 0.35 * len(summary)))
     plot_comparison(summary, ax=ax)
     ax.set_title("PR-AUC for D: nested CV, 10-seed CV and 2024 holdout")
     fig.tight_layout()
     fig.savefig(FIGURES_DIR / "clf_comparison.png", dpi=150)
     plt.close(fig)
 
-    fig, axes = plt.subplots(1, 2, figsize=(13, 5.5))
+    fig, axes = plt.subplots(1, 2, figsize=(14, 6.5))
     plot_roc(y, oof, labels, axes[0])
     plot_pr_d(y, oof, labels, axes[1])
     fig.tight_layout()
