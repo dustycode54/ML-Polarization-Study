@@ -47,6 +47,8 @@ python -m src.models.train
 jupyter nbconvert --to notebook --execute --inplace notebooks/04_classification.ipynb   # comparison + interpretation write-up
 # 6. Extra models: SVM + MLP (Phase 6) are trained by the same `python -m src.models.train` run above
 jupyter nbconvert --to notebook --execute --inplace notebooks/05_extra_models.ipynb     # capacity / bias-variance write-up
+# 7. Change over time (Phase 7) -> outputs/temporal/*.csv and trend/transition figures
+python -m src.analysis.temporal
 pytest                          # run tests
 streamlit run app/streamlit_app.py   # run the app locally (Phase 10)
 ```

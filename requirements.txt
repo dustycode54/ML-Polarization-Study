@@ -2,6 +2,7 @@
 # Data
 numpy==2.5.5
 pandas==3.1.2
+pyarrow==23.0.0
 requests==2.34.2
 python-dotenv==1.2.4
 python-calamine==0.10.0   # pandas engine for the USDA .xls file
