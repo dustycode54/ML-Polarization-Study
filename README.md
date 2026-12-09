@@ -55,9 +55,16 @@ jupyter nbconvert --to notebook --execute --inplace notebooks/06_cluster_compari
 # 9. Outlier analysis (Phase 9) -> is_outlier / outlier_reason in county_results.csv, outputs/outliers/*.csv, outlier figures
 python -m src.analysis.outliers
 jupyter nbconvert --to notebook --execute --inplace notebooks/07_outliers.ipynb       # persistent outliers + report table
-pytest                          # run tests
-streamlit run app/streamlit_app.py   # run the app locally (Phase 10)
+pytest                          # run tests (tests/test_app.py runs every app page headlessly)
+# 10. Web app (Phase 10): reads models/ and outputs/ only, no retraining
+streamlit run app/streamlit_app.py   # opens http://localhost:8501
 ```
+
+### Web app
+
+`app/streamlit_app.py` is the entry point; pages are `app/home.py` (county map) and `app/pages/` (County Profile, What-If Predictor, County Types, Over Time, Model Comparison, About & Method). Shared loaders are in `app/common.py`.
+
+**Deploying to Streamlit Community Cloud:** at [share.streamlit.io](https://share.streamlit.io) choose *Create app* → this repo, branch `main`, main file `app/streamlit_app.py`, and under *Advanced settings* pick Python 3.13. No secrets are needed: the app reads only committed files.
 
 ## Repository Layout
 
@@ -69,7 +76,7 @@ src/data/          download, clean, merge scripts
 src/features/      feature engineering, preprocessing pipeline
 src/models/        training, tuning, evaluation
 src/analysis/      PCA, clustering, temporal, outliers, SHAP
-app/               Streamlit app
+app/               Streamlit app (streamlit_app.py router, home.py map, pages/, common.py)
 models/            saved .joblib pipelines
 outputs/           results CSVs, metrics, figures
 tests/             pytest data/pipeline tests
