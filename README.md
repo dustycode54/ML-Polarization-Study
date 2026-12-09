@@ -2,7 +2,7 @@
 
 **CMPSC 445 Final Project**
 
-**Live app:** <https://ml-polarization-study-stegwx8anq4w2ffgy64a63.streamlit.app> · **Demo video:** _coming soon_ · **Report:** _coming soon_ (`docs/final_deliverables/`)
+**Live app:** <https://ml-polarization-study-stegwx8anq4w2ffgy64a63.streamlit.app> · **Demo video:** <https://drive.google.com/file/d/1xk8ZXLnhIhzbGxaVIvGFXCKxTneU0x4Y/view> · **Report:** <https://docs.google.com/document/d/1XD-hmKZDNkPDt_A9_Y65hdhS9gUCVs6VcHUAfeFGPa0/edit?usp=sharing> (`docs/final_deliverables/`)
 
 ## Summary
 
