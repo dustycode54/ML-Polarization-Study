@@ -2,7 +2,7 @@
 
 **CMPSC 445 Final Project**
 
-**Live app:** _coming soon_ · **Demo video:** _coming soon_ · **Report:** _coming soon_ (`docs/final_deliverables/`)
+**Live app:** <https://ml-polarization-study-stegwx8anq4w2ffgy64a63.streamlit.app> · **Demo video:** _coming soon_ · **Report:** _coming soon_ (`docs/final_deliverables/`)
 
 ## Summary
 
@@ -61,6 +61,8 @@ streamlit run app/streamlit_app.py   # opens http://localhost:8501
 ```
 
 ### Web app
+
+Live at <https://ml-polarization-study-stegwx8anq4w2ffgy64a63.streamlit.app> (Streamlit Community Cloud, deployed from `main`).
 
 `app/streamlit_app.py` is the entry point; pages are `app/home.py` (county map) and `app/pages/` (County Profile, What-If Predictor, County Types, Over Time, Model Comparison, About & Method). Shared loaders are in `app/common.py`.
 
