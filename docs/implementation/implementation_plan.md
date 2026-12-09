@@ -240,15 +240,26 @@ Target: `winner` (binary). Main training set: all 5 years stacked, grouped CV by
 
 C can start **10.1–10.2 during Phases 1–2** using a mock `county_results.csv`.
 
-- [ ] **10.1** `app/streamlit_app.py`, with multipage layout in `app/pages/`. Load the models with `@st.cache_resource` and the CSVs with `@st.cache_data`.
-- [ ] **10.2** **County map** (home page): Plotly choropleth using the Plotly county GeoJSON filtered to PA FIPS `42xxx` (already saved as `data/processed/pa_counties.geojson`, `id` = fips). A selector colors the map by actual winner / predicted winner / margin / cluster / outlier flag, with a year selector.
-- [ ] **10.3** **County profile:** a county dropdown → key features compared with the state median, actual vs predicted result, `p_rep`, cluster name, outlier flag and reason, and a SHAP bar chart for that county.
-- [ ] **10.4** **What-if predictor** (this is the **inference requirement**): start from a selected county's features, adjust sliders for the top 5–6 features, and show `classifier.predict_proba` updating live.
-- [ ] **10.5** **Cluster explorer:** PC1/PC2 scatter colored by cluster (hover shows the county name), the cluster profile table, and the K-means vs hierarchical vs DBSCAN comparison.
-- [ ] **10.6** **Over time:** a line chart of a selected county's margin over the years, the statewide polarization trend, and a list of flipped counties.
-- [ ] **10.7** **Model comparison:** the metrics table from `metrics.json` and the ROC/PR curve images.
-- [ ] **10.8** An "About / Method" page with a short explanation, the data sources, and a correlation-vs-causation disclaimer.
+- [x] **10.1** `app/streamlit_app.py`, with multipage layout in `app/pages/`. Load the models with `@st.cache_resource` and the CSVs with `@st.cache_data`.
+  - `streamlit_app.py` is the router (`st.navigation`, so the sidebar shows readable page names); the home map is `app/home.py`, the other six pages are in `app/pages/`. Shared loaders, colors, feature labels and the live SHAP helper are in `app/common.py`, which also puts the repo root on `sys.path` (`cluster_pipeline.joblib` unpickles `src`'s `YearAligner`).
+  - The app only reads the hand-off files; it never retrains. A county chosen on any page (or clicked on the map) is remembered across pages.
+- [x] **10.2** **County map** (home page): Plotly choropleth using the Plotly county GeoJSON filtered to PA FIPS `42xxx` (already saved as `data/processed/pa_counties.geojson`, `id` = fips). A selector colors the map by actual winner / predicted winner / margin / cluster / outlier flag, with a year selector.
+  - Also P(R). Hover shows margin, actual vs predicted, P(R), type and outlier reason; clicking a county links to its profile and what-if. Headline tiles: R/D county counts, statewide two-party margin, out-of-fold accuracy, outlier count, plus a table of that year's misses.
+- [x] **10.3** **County profile:** a county dropdown → key features compared with the state median, actual vs predicted result, `p_rep`, cluster name, outlier flag and reason, and a SHAP bar chart for that county.
+  - Adds the county's margin 2008–2024, each feature's percentile among the 67 counties, and the Phase 9 explanation for the 13 persistent outliers. Density and income are shown in natural units.
+- [x] **10.4** **What-if predictor** (this is the **inference requirement**): start from a selected county's features, adjust sliders for the top 5–6 features, and show `classifier.predict_proba` updating live.
+  - Sliders for the 6 features with the largest standardized coefficients (ag & mining, foreign-born, veterans, density, bachelor's, median age), the other 9 in an expander, and a reset button. Shows P(R) with its change from the county's real features, the predicted winner, and a live SHAP chart: for the logistic regression, SHAP = `coef × (z − mean z)`, which matches `shap_values.csv` to 1e-5 (tested). Defaults to Erie, a close county, so the prediction flips with small changes.
+- [x] **10.5** **Cluster explorer:** PC1/PC2 scatter colored by cluster (hover shows the county name), the cluster profile table, and the K-means vs hierarchical vs DBSCAN comparison.
+  - The scatter can be colored by K-means, Ward or DBSCAN noise, for any year, with the winner as the marker shape. Method scores, ARI matrix, K-means vs Ward crosstab, dendrogram and k-distance figures.
+- [x] **10.6** **Over time:** a line chart of a selected county's margin over the years, the statewide polarization trend, and a list of flipped counties.
+  - Up to 8 counties against the median county; trend tiles with sparklines; a map of the 2008→2024 shift; flipped counties; the 2008→2024 type transition table; correlations of the shift with 2008 features.
+- [x] **10.7** **Model comparison:** the metrics table from `metrics.json` and the ROC/PR curve images.
+  - Table switchable between nested CV, grid CV, pooled out-of-fold and temporal holdout, with the train − CV gap. Interactive out-of-fold ROC and PR(D) curves for up to 4 models, the final model's confusion matrix, why LR was chosen, and the report figures.
+- [x] **10.8** An "About / Method" page with a short explanation, the data sources, and a correlation-vs-causation disclaimer.
+  - Also the ecological fallacy, limitations (small imbalanced sample, no political history, ACS error in small counties, one state) and an ethics note.
 - [ ] **10.9** **Deploy to Streamlit Community Cloud** from the public GitHub repo (`main` branch, `app/streamlit_app.py`). Make sure the model files and outputs are committed and small enough. Test the public URL in a private browser window and add it to the README.
+  - Ready to deploy: every file the app reads is committed (models 24 KB, outputs and figures about 4.4 MB), and `tests/test_app.py` runs every page from a fresh clone with no `data/raw/` or `.env`. **Still to do (needs a Streamlit account):** share.streamlit.io → *Create app* → this repo, branch `main`, main file `app/streamlit_app.py`, *Advanced settings* → Python 3.13. Then test the URL logged out and put it in the README.
+  - `tests/test_app.py` (`streamlit.testing.v1.AppTest`): every page runs without an exception, the profile and what-if pages work for several counties, every map layer and year renders, moving a what-if slider changes the prediction, and the live SHAP matches the saved values.
 
 **Done when:** a classmate can open the public URL and use every page without errors.
 
